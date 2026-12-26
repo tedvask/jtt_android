@@ -1,0 +1,118 @@
+// -*- Mode: Java; tab-width: 4; indent-tabs-mode: nil; -*-
+// vim: et ts=4 sts=4 sw=4 syntax=java
+package com.aragaer.jtt;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+import android.annotation.TargetApi;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.health.connect.HealthConnectException;
+import android.health.connect.HealthConnectManager;
+import android.health.connect.InsertRecordsResponse;
+import android.health.connect.RecordIdFilter;
+import android.health.connect.datatypes.Metadata;
+import android.health.connect.datatypes.Record;
+import android.health.connect.datatypes.SleepSessionRecord;
+import android.os.OutcomeReceiver;
+import android.util.Log;
+
+import com.aragaer.jtt.core.SleepLogic;
+
+/* Puts a night into Health Connect, the system's store of health data
+ * (Android 14 and newer); Google Fit reads sleep from there. */
+@TargetApi(34)
+class SleepWriter {
+    private static final String TAG = "JTT_SLEEP";
+    static final String PERMISSION = "android.permission.health.WRITE_SLEEP";
+
+    interface Done {
+        void done(String error); // null: written
+    }
+
+    static boolean hasAccess(Context context) {
+        return context.checkSelfPermission(PERMISSION) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    /* The id is made from the alarm's moment, so writing the same night
+     * twice replaces the record instead of doubling it. */
+    static void write(Context context, SleepLogic.Night night, Done done) {
+        insert(context, record(night, "jtt-sleep-" + night.end), done);
+    }
+
+    private static SleepSessionRecord record(SleepLogic.Night night, String id) {
+        final List<SleepSessionRecord.Stage> stages = new ArrayList<>();
+        for (SleepLogic.Stage s : night.stages())
+            stages.add(new SleepSessionRecord.Stage(
+                        Instant.ofEpochMilli(s.from), Instant.ofEpochMilli(s.to),
+                        s.awake ? SleepSessionRecord.StageType.STAGE_TYPE_AWAKE
+                                : SleepSessionRecord.StageType.STAGE_TYPE_SLEEPING));
+        final Metadata meta = new Metadata.Builder()
+            .setClientRecordId(id)
+            .setRecordingMethod(Metadata.RECORDING_METHOD_AUTOMATICALLY_RECORDED)
+            .build();
+        return new SleepSessionRecord.Builder(meta,
+                Instant.ofEpochMilli(night.start), Instant.ofEpochMilli(night.end))
+            .setStages(stages)
+            .build();
+    }
+
+    private static void insert(Context context, SleepSessionRecord record, final Done done) {
+        final HealthConnectManager hc = context.getSystemService(HealthConnectManager.class);
+        if (hc == null) {
+            done.done("no Health Connect on this device");
+            return;
+        }
+        try {
+            hc.insertRecords(Collections.<Record>singletonList(record), context.getMainExecutor(),
+                    new OutcomeReceiver<InsertRecordsResponse, HealthConnectException>() {
+                        @Override public void onResult(InsertRecordsResponse response) {
+                            Log.i(TAG, "Written to Health Connect: " + response.getRecords().size()
+                                    + " record, id " + response.getRecords().get(0).getMetadata().getId());
+                            done.done(null);
+                        }
+                        @Override public void onError(HealthConnectException e) {
+                            Log.w(TAG, "Health Connect refused the record", e);
+                            done.done(String.valueOf(e.getMessage()));
+                        }
+                    });
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Health Connect refused the record", e);
+            done.done(String.valueOf(e.getMessage()));
+        }
+    }
+
+    /* For a test build: write a one-minute night with an awakening and
+     * take it out again, to see that Health Connect accepts our records. */
+    static void selfTest(final Context context) {
+        final long now = System.currentTimeMillis() / 1000 * 1000;
+        final List<SleepLogic.Span> uses = new ArrayList<>();
+        uses.add(new SleepLogic.Span(now - 400000, now - 300000));
+        uses.add(new SleepLogic.Span(now - 200000, now - 190000));
+        final SleepLogic.Night night = SleepLogic.night(SleepLogic.BY_BUTTON, now - 300000, uses, now - 120000, 0);
+        final String id = "jtt-sleep-selftest";
+        insert(context, record(night, id), new Done() {
+                @Override public void done(String error) {
+                    if (error != null) {
+                        Log.w(TAG, "Self-test: not written: " + error);
+                        return;
+                    }
+                    final HealthConnectManager hc = context.getSystemService(HealthConnectManager.class);
+                    hc.deleteRecords(Collections.singletonList(
+                                RecordIdFilter.fromClientRecordId(SleepSessionRecord.class, id)),
+                            context.getMainExecutor(),
+                            new OutcomeReceiver<Void, HealthConnectException>() {
+                                @Override public void onResult(Void result) {
+                                    Log.i(TAG, "Self-test: written and removed again");
+                                }
+                                @Override public void onError(HealthConnectException e) {
+                                    Log.w(TAG, "Self-test: written but NOT removed", e);
+                                }
+                            });
+                }
+            });
+    }
+}

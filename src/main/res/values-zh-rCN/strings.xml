@@ -133,4 +133,84 @@
     <string name="lbl_sunset">日落</string>
     <string name="lbl_day_toki">昼一刻</string>
     <string name="lbl_night_toki">夜一刻</string>
+
+    <string name="alarm_category">闹钟</string>
+    <string name="alarm">在 Clock 中设置闹钟</string>
+    <string name="alarm_ex">时钟应用（Clock）的闹钟会自动设为下方列表中最近的时刻</string>
+    <string name="alarm_hour">时辰</string>
+    <string name="alarm_point">时辰中的时刻</string>
+    <string-array name="alarm_point_names">
+        <item>时辰之初（交界）</item>
+        <item>时辰正刻（钟）</item>
+    </string-array>
+    <string name="alarm_boundary_short">交界</string>
+    <string name="alarm_sound">铃声</string>
+    <string name="alarm_sound_default">Clock 的默认铃声</string>
+    <string name="alarm_sound_add">从 Spotify 添加铃声</string>
+    <string name="alarm_sound_add_ex">在此粘贴链接，或在 Spotify 中选择“分享”再选本应用</string>
+    <string name="alarm_sound_remove">从列表中移除铃声</string>
+    <string name="alarm_sound_link">指向歌单、专辑或歌曲的 Spotify 链接</string>
+    <string name="alarm_sound_name">列表中的名称</string>
+    <string name="alarm_sound_bad">未找到指向歌单、专辑或歌曲的 Spotify 链接</string>
+    <string name="alarm_sound_added">已添加到闹钟铃声：%s</string>
+    <string name="alarm_sound_share">闹钟铃声 (JTT)</string>
+    <string name="alarm_ramp">音量渐强</string>
+    <string-array name="alarm_ramp_names">
+        <item>关闭</item>
+        <item>30 秒内</item>
+        <item>60 秒内</item>
+        <item>2 分钟内</item>
+    </string-array>
+    <string name="alarm_next_set">下一次：%s。已在 Clock 中设置。</string>
+    <string name="alarm_next_waiting">下一次：%s。将在响铃前 20 小时内出现在 Clock 中。</string>
+    <string name="alarm_next_failed">下一次：%s。Clock 未接受：请授予下方权限，或打开一次本应用。</string>
+    <string name="alarm_overlay">从后台调用 Clock 的权限</string>
+    <string name="alarm_overlay_granted">已授予</string>
+    <string name="alarm_overlay_needed">需要：点按并允许显示在其他应用的上层</string>
+    <string name="alarm_failed_title">闹钟未在 Clock 中设置</string>
+    <string name="alarm_failed_text">Clock 未接受从后台发出的明日闹钟。点按打开时钟，即可立即设置。</string>
+    <string name="alarm_event">闹钟时间</string>
+    <string-array name="alarm_event_names">
+        <item>日本古代时刻的时辰</item>
+        <item>天文晨光始（18°）</item>
+        <item>航海晨光始（12°）</item>
+        <item>江户黎明（7°22′）</item>
+        <item>民用晨光始（6°）</item>
+        <item>日出</item>
+    </string-array>
+    <string name="alarm_next_none">未来几天没有这个时刻：太阳不会降到那么低。不设置闹钟。</string>
+    <string name="alarm_list">何时叫醒</string>
+    <string name="alarm_add">添加闹钟</string>
+    <string name="alarm_edit">闹钟</string>
+    <string name="alarm_delete">删除</string>
+    <string name="alarm_days">星期</string>
+    <string name="alarm_every_day">每天</string>
+    <string name="alarm_days_needed">请至少选择一天</string>
+    <string name="alarm_row_next">最近一次：%s</string>
+    <string name="alarm_row_none">未来几天没有这个时刻</string>
+    <string name="alarm_list_empty">没有闹钟：请在下方至少添加一个</string>
+    <string name="alarm_sound_category">闹钟铃声</string>
+    <string name="sleep_category">睡眠</string>
+    <string name="sleep">记录睡眠</string>
+    <string name="sleep_ex">从就寝到闹钟响起，写入 Health Connect；Google Fit 从那里读取</string>
+    <string name="sleep_start">睡眠开始</string>
+    <string-array name="sleep_start_names">
+        <item>仅按“就寝”按钮</item>
+        <item>按屏幕锁定</item>
+    </string-array>
+    <string name="sleep_bed">就寝</string>
+    <string name="sleep_bed_ex">睡前点按。长按应用图标的菜单中也有同样的操作。</string>
+    <string name="sleep_bed_at">已于 %s 标记。再次点按可重新标记。</string>
+    <string name="sleep_bed_marked">已标记：%s 就寝</string>
+    <string name="sleep_off">睡眠记录已在时钟设置中关闭</string>
+    <string name="sleep_access">Health Connect 访问权限</string>
+    <string name="sleep_access_granted">已授予</string>
+    <string name="sleep_access_needed">需要：点按并允许写入睡眠数据</string>
+    <string name="sleep_access_old">需要 Android 14 或更高版本</string>
+    <string name="sleep_last">最近一夜</string>
+    <string name="sleep_last_nothing">暂无记录</string>
+    <string name="sleep_last_ok">%1$s – %2$s，醒来 %3$d 次。已写入。</string>
+    <string name="sleep_last_none">%s 的闹钟：无法确定睡眠开始时间，未写入</string>
+    <string name="sleep_last_access">%s 的闹钟：无法访问 Health Connect，未写入</string>
+    <string name="sleep_last_error">%1$s 的闹钟：Health Connect 未接受记录（%2$s）</string>
 </resources>

@@ -96,4 +96,85 @@
     <string name="widget_dusk">Dämmerung %s</string>
     <string name="widget_dawn">Morgengrauen %s</string>
     <string name="widget_till">bis %s</string>
+
+    <string name="alarm_category">Wecker</string>
+    <string name="alarm">Wecker in Clock stellen</string>
+    <string name="alarm_ex">Der Wecker der Uhr-App (Clock) stellt sich selbst auf den nächsten Zeitpunkt aus der Liste unten</string>
+    <string name="alarm_hour">Stunde</string>
+    <string name="alarm_point">Zeitpunkt der Stunde</string>
+    <string-array name="alarm_point_names">
+        <item>Beginn der Stunde (Grenze)</item>
+        <item>Mitte der Stunde (Glocke)</item>
+    </string-array>
+    <string name="alarm_boundary_short">Grenze</string>
+    <string name="alarm_sound">Ton</string>
+    <string name="alarm_sound_default">Standardton von Clock</string>
+    <string name="alarm_sound_add">Ton aus Spotify hinzufügen</string>
+    <string name="alarm_sound_add_ex">Link hier einfügen oder in Spotify „Teilen“ und dann diese App wählen</string>
+    <string name="alarm_sound_remove">Ton aus der Liste entfernen</string>
+    <string name="alarm_sound_link">Spotify-Link zu Playlist, Album oder Titel</string>
+    <string name="alarm_sound_name">Name in der Liste</string>
+    <string name="alarm_sound_bad">Kein Spotify-Link zu Playlist, Album oder Titel gefunden</string>
+    <string name="alarm_sound_added">Zu den Weckertönen hinzugefügt: %s</string>
+    <string name="alarm_sound_share">Weckerton (JTT)</string>
+    <string name="alarm_ramp">Lautstärke allmählich erhöhen</string>
+    <string-array name="alarm_ramp_names">
+        <item>Aus</item>
+        <item>Über 30 Sekunden</item>
+        <item>Über 60 Sekunden</item>
+        <item>Über 2 Minuten</item>
+    </string-array>
+    <string name="alarm_next_set">Nächster: %s. In Clock gestellt.</string>
+    <string name="alarm_next_waiting">Nächster: %s. Erscheint in Clock weniger als 20 Stunden vorher.</string>
+    <string name="alarm_next_failed">Nächster: %s. Clock hat ihn nicht angenommen: Berechtigung unten erteilen oder diese App einmal öffnen.</string>
+    <string name="alarm_overlay">Berechtigung, Clock aus dem Hintergrund zu erreichen</string>
+    <string name="alarm_overlay_granted">Erteilt</string>
+    <string name="alarm_overlay_needed">Nötig: tippen und „Über anderen Apps einblenden“ erlauben</string>
+    <string name="alarm_failed_title">Der Wecker ist nicht in Clock gestellt</string>
+    <string name="alarm_failed_text">Clock hat den Wecker für morgen aus dem Hintergrund nicht angenommen. Tippen, um die Uhr zu öffnen: Er wird sofort gestellt.</string>
+    <string name="alarm_event">Weckzeit</string>
+    <string-array name="alarm_event_names">
+        <item>Stunde der japanischen Uhr</item>
+        <item>Astronomische Morgendämmerung (18°)</item>
+        <item>Nautische Morgendämmerung (12°)</item>
+        <item>Edo-Morgendämmerung (7°22′)</item>
+        <item>Bürgerliche Morgendämmerung (6°)</item>
+        <item>Sonnenaufgang</item>
+    </string-array>
+    <string name="alarm_next_none">In den nächsten Tagen gibt es keinen solchen Zeitpunkt: Die Sonne sinkt nicht so tief. Es wird kein Wecker gestellt.</string>
+    <string name="alarm_list">Wann wecken</string>
+    <string name="alarm_add">Wecker hinzufügen</string>
+    <string name="alarm_edit">Wecker</string>
+    <string name="alarm_delete">Löschen</string>
+    <string name="alarm_days">Wochentage</string>
+    <string name="alarm_every_day">jeden Tag</string>
+    <string name="alarm_days_needed">Mindestens einen Tag ankreuzen</string>
+    <string name="alarm_row_next">nächster: %s</string>
+    <string name="alarm_row_none">kein solcher Zeitpunkt in den nächsten Tagen</string>
+    <string name="alarm_list_empty">Keine Wecker: unten mindestens einen hinzufügen</string>
+    <string name="alarm_sound_category">Weckerton</string>
+    <string name="sleep_category">Schlaf</string>
+    <string name="sleep">Schlaf aufzeichnen</string>
+    <string name="sleep_ex">Vom Zubettgehen bis zum Wecker, in Health Connect; Google Fit übernimmt es von dort</string>
+    <string name="sleep_start">Schlafbeginn</string>
+    <string-array name="sleep_start_names">
+        <item>Nur mit der Taste „Ich gehe schlafen“</item>
+        <item>Mit der Bildschirmsperre</item>
+    </string-array>
+    <string name="sleep_bed">Ich gehe schlafen</string>
+    <string name="sleep_bed_ex">Vor dem Schlafen tippen. Dieselbe Aktion gibt es bei langem Druck auf das App-Symbol.</string>
+    <string name="sleep_bed_at">Um %s vermerkt. Erneut tippen, um neu zu vermerken.</string>
+    <string name="sleep_bed_marked">Vermerkt: Schlafengehen um %s</string>
+    <string name="sleep_off">Die Schlafaufzeichnung ist in den Einstellungen der Uhr ausgeschaltet</string>
+    <string name="sleep_access">Zugriff auf Health Connect</string>
+    <string name="sleep_access_granted">Erteilt</string>
+    <string name="sleep_access_needed">Nötig: tippen und das Schreiben von Schlafdaten erlauben</string>
+    <string name="sleep_access_old">Erfordert Android 14 oder neuer</string>
+    <string name="sleep_last">Letzte Nacht</string>
+    <string name="sleep_last_nothing">Noch keine Einträge</string>
+    <string name="sleep_last_ok">%1$s – %2$s, Wachphasen: %3$d. Gespeichert.</string>
+    <string name="sleep_last_none">Wecker %s: Schlafbeginn nicht feststellbar, nichts gespeichert</string>
+    <string name="sleep_last_access">Wecker %s: kein Zugriff auf Health Connect, nichts gespeichert</string>
+    <string name="sleep_last_error">Wecker %1$s: Health Connect hat den Eintrag nicht angenommen (%2$s)</string>
+    <string name="bell_short">Glocke</string>
 </resources>

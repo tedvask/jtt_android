@@ -97,4 +97,84 @@
     <string name="widget_dusk">暮 %s</string>
     <string name="widget_dawn">明 %s</string>
     <string name="widget_till">〜%s</string>
+
+    <string name="alarm_category">鬧鐘</string>
+    <string name="alarm">在 Clock 中設定鬧鐘</string>
+    <string name="alarm_ex">時鐘應用程式（Clock）的鬧鐘會自動設為下方清單中最近的時刻</string>
+    <string name="alarm_hour">時辰</string>
+    <string name="alarm_point">時辰中的時刻</string>
+    <string-array name="alarm_point_names">
+        <item>時辰之初（交界）</item>
+        <item>時辰正刻（鐘）</item>
+    </string-array>
+    <string name="alarm_boundary_short">交界</string>
+    <string name="alarm_sound">鈴聲</string>
+    <string name="alarm_sound_default">Clock 的預設鈴聲</string>
+    <string name="alarm_sound_add">從 Spotify 新增鈴聲</string>
+    <string name="alarm_sound_add_ex">在此貼上連結，或在 Spotify 中選擇「分享」再選本應用程式</string>
+    <string name="alarm_sound_remove">從清單中移除鈴聲</string>
+    <string name="alarm_sound_link">指向播放清單、專輯或歌曲的 Spotify 連結</string>
+    <string name="alarm_sound_name">清單中的名稱</string>
+    <string name="alarm_sound_bad">找不到指向播放清單、專輯或歌曲的 Spotify 連結</string>
+    <string name="alarm_sound_added">已新增至鬧鐘鈴聲：%s</string>
+    <string name="alarm_sound_share">鬧鐘鈴聲 (JTT)</string>
+    <string name="alarm_ramp">音量漸強</string>
+    <string-array name="alarm_ramp_names">
+        <item>關閉</item>
+        <item>30 秒內</item>
+        <item>60 秒內</item>
+        <item>2 分鐘內</item>
+    </string-array>
+    <string name="alarm_next_set">下一次：%s。已在 Clock 中設定。</string>
+    <string name="alarm_next_waiting">下一次：%s。將在響鈴前 20 小時內出現在 Clock 中。</string>
+    <string name="alarm_next_failed">下一次：%s。Clock 未接受：請授予下方權限，或開啟一次本應用程式。</string>
+    <string name="alarm_overlay">從背景呼叫 Clock 的權限</string>
+    <string name="alarm_overlay_granted">已授予</string>
+    <string name="alarm_overlay_needed">需要：輕觸並允許顯示在其他應用程式上層</string>
+    <string name="alarm_failed_title">鬧鐘未在 Clock 中設定</string>
+    <string name="alarm_failed_text">Clock 未接受從背景發出的明日鬧鐘。輕觸開啟時鐘，即可立即設定。</string>
+    <string name="alarm_event">鬧鐘時間</string>
+    <string-array name="alarm_event_names">
+        <item>日本古代時刻的時辰</item>
+        <item>天文曙光（18°）</item>
+        <item>航海曙光（12°）</item>
+        <item>江戶黎明（7°22′）</item>
+        <item>民用曙光（6°）</item>
+        <item>日出</item>
+    </string-array>
+    <string name="alarm_next_none">未來幾天沒有這個時刻：太陽不會降到那麼低。不設定鬧鐘。</string>
+    <string name="alarm_list">何時叫醒</string>
+    <string name="alarm_add">新增鬧鐘</string>
+    <string name="alarm_edit">鬧鐘</string>
+    <string name="alarm_delete">刪除</string>
+    <string name="alarm_days">星期</string>
+    <string name="alarm_every_day">每天</string>
+    <string name="alarm_days_needed">請至少選擇一天</string>
+    <string name="alarm_row_next">最近一次：%s</string>
+    <string name="alarm_row_none">未來幾天沒有這個時刻</string>
+    <string name="alarm_list_empty">沒有鬧鐘：請在下方至少新增一個</string>
+    <string name="alarm_sound_category">鬧鐘鈴聲</string>
+    <string name="sleep_category">睡眠</string>
+    <string name="sleep">記錄睡眠</string>
+    <string name="sleep_ex">從就寢到鬧鐘響起，寫入 Health Connect；Google Fit 從那裡讀取</string>
+    <string name="sleep_start">睡眠開始</string>
+    <string-array name="sleep_start_names">
+        <item>僅按「就寢」按鈕</item>
+        <item>依螢幕鎖定</item>
+    </string-array>
+    <string name="sleep_bed">就寢</string>
+    <string name="sleep_bed_ex">睡前輕觸。長按應用程式圖示的選單中也有同樣的操作。</string>
+    <string name="sleep_bed_at">已於 %s 標記。再次輕觸可重新標記。</string>
+    <string name="sleep_bed_marked">已標記：%s 就寢</string>
+    <string name="sleep_off">睡眠記錄已在時鐘設定中關閉</string>
+    <string name="sleep_access">Health Connect 存取權</string>
+    <string name="sleep_access_granted">已授予</string>
+    <string name="sleep_access_needed">需要：輕觸並允許寫入睡眠資料</string>
+    <string name="sleep_access_old">需要 Android 14 或更新版本</string>
+    <string name="sleep_last">最近一夜</string>
+    <string name="sleep_last_nothing">尚無記錄</string>
+    <string name="sleep_last_ok">%1$s – %2$s，醒來 %3$d 次。已寫入。</string>
+    <string name="sleep_last_none">%s 的鬧鐘：無法判斷睡眠開始時間，未寫入</string>
+    <string name="sleep_last_access">%s 的鬧鐘：無法存取 Health Connect，未寫入</string>
+    <string name="sleep_last_error">%1$s 的鬧鐘：Health Connect 未接受記錄（%2$s）</string>
 </resources>

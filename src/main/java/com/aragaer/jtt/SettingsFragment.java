@@ -2,27 +2,59 @@
 // vim: et ts=4 sts=4 sw=4 syntax=java
 package com.aragaer.jtt;
 
+import java.text.DateFormatSymbols;
+import java.text.SimpleDateFormat;
 import java.util.*;
 
 import com.aragaer.jtt.android.fragments.LocationFragment;
+import com.aragaer.jtt.astronomy.AstronomyModule;
+import com.aragaer.jtt.astronomy.MorningSun;
+import com.aragaer.jtt.core.AlarmLogic;
+import com.aragaer.jtt.core.AlarmSounds;
+import com.aragaer.jtt.core.Hour;
+import com.aragaer.jtt.core.IntervalProvider;
+import com.aragaer.jtt.core.SleepLogic;
+import com.aragaer.jtt.mechanics.MechanicsModule;
+import com.aragaer.jtt.resources.RuntimeResources;
 import com.aragaer.jtt.resources.StringResources;
 
 import android.app.ActionBar;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.text.format.DateUtils;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.*;
 import android.preference.Preference.OnPreferenceChangeListener;
 import android.view.Menu;
 import android.view.MenuInflater;
+import android.app.Activity;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.CheckBox;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
 
 
-public class SettingsFragment extends PreferenceFragment implements OnPreferenceChangeListener {
+public class SettingsFragment extends PreferenceFragment implements OnPreferenceChangeListener,
+        SharedPreferences.OnSharedPreferenceChangeListener {
     private static final String[] prefcodes = {Settings.PREF_LOCATION, Settings.PREF_NOTIFY,
             Settings.PREF_LOCALE, Settings.PREF_HNAME,
             Settings.PREF_THEME, Settings.PREF_WIDGET,
             Settings.PREF_EMOJI_WIDGET, Settings.PREF_BOUNDARY,
             Settings.PREF_CHIME_WHEN, Settings.PREF_CHIME_OUTPUT,
-            Settings.PREF_QUIET_FROM, Settings.PREF_QUIET_TO};
+            Settings.PREF_QUIET_FROM, Settings.PREF_QUIET_TO,
+            Settings.PREF_ALARM_SOUND, Settings.PREF_ALARM_RAMP,
+            Settings.PREF_SLEEP_START};
 
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         if (preference instanceof ListPreference) {
@@ -50,6 +82,10 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
         }
         pref_locale.setEntries(lnames);
 
+        alarmAdd = findPreference(Settings.PREF_ALARM_ADD);
+        alarmList = (PreferenceCategory) findPreference(Settings.PREF_ALARM_LIST);
+        fillAlarmSounds();
+
         for (String code : prefcodes) {
             final Preference pref = findPreference(code);
             pref.setOnPreferenceChangeListener(this);
@@ -71,6 +107,360 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
         setHasOptionsMenu(true);
     }
 
+    @Override public void onResume() {
+        super.onResume();
+        PreferenceManager.getDefaultSharedPreferences(getActivity())
+            .registerOnSharedPreferenceChangeListener(this);
+        fillAlarmSounds();
+        fillAlarms();
+        showAlarmState();
+        showSleepState();
+    }
+
+    @Override public void onPause() {
+        PreferenceManager.getDefaultSharedPreferences(getActivity())
+            .unregisterOnSharedPreferenceChangeListener(this);
+        super.onPause();
+    }
+
+    public void onSharedPreferenceChanged(SharedPreferences pref, String key) {
+        if (key == null || getActivity() == null)
+            return;
+        if (key.startsWith("jtt_sleep")) {
+            showSleepState();
+            return;
+        }
+        if (!key.startsWith("jtt_alarm"))
+            return;
+        if (Settings.PREF_ALARM_SOUNDS.equals(key) || Settings.PREF_ALARM_SOUND.equals(key)
+                || Settings.PREF_ALARM.equals(key))
+            fillAlarmSounds();
+        if (Settings.PREF_ALARMS.equals(key) || Settings.PREF_ALARM.equals(key))
+            fillAlarms();
+        showAlarmState();
+    }
+
+    /* the user's list of sounds, with Clock's own sound first */
+    private void fillAlarmSounds() {
+        final SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(getActivity());
+        final List<AlarmSounds.Sound> sounds =
+            AlarmSounds.parse(pref.getString(Settings.PREF_ALARM_SOUNDS, ""));
+        final CharSequence[] names = new CharSequence[sounds.size() + 1];
+        final CharSequence[] values = new CharSequence[sounds.size() + 1];
+        names[0] = getString(R.string.alarm_sound_default);
+        values[0] = "";
+        for (int i = 0; i < sounds.size(); i++) {
+            names[i + 1] = sounds.get(i).name;
+            values[i + 1] = sounds.get(i).address;
+        }
+        final ListPreference sound = (ListPreference) findPreference(Settings.PREF_ALARM_SOUND);
+        sound.setEntries(names);
+        sound.setEntryValues(values);
+        String current = pref.getString(Settings.PREF_ALARM_SOUND, "");
+        if (sound.findIndexOfValue(current) < 0)
+            current = ""; // the chosen sound was removed from the list
+        if (!current.equals(sound.getValue()))
+            sound.setValue(current);
+        sound.setSummary(sound.getEntry());
+        findPreference(Settings.PREF_ALARM_SOUND_REMOVE).setEnabled(
+                !sounds.isEmpty() && pref.getBoolean(Settings.PREF_ALARM, false));
+    }
+
+    private IntervalProvider intervalProvider;
+    private Preference alarmAdd;
+    private PreferenceCategory alarmList;
+
+    private IntervalProvider provider() {
+        if (intervalProvider == null)
+            intervalProvider = DaggerServiceComponent.builder()
+                .astronomyModule(new AstronomyModule(getActivity()))
+                .mechanicsModule(new MechanicsModule(getActivity()))
+                .build().provideIntervalProvider();
+        return intervalProvider;
+    }
+
+    /* the nearest alarm and whether Clock has it */
+    private void showAlarmState() {
+        final SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(getActivity());
+        final Preference alarm = findPreference(Settings.PREF_ALARM);
+        if (!pref.getBoolean(Settings.PREF_ALARM, false)) {
+            alarm.setSummary(R.string.alarm_ex);
+        } else if (ClockAlarm.specs(pref).isEmpty()) {
+            alarm.setSummary(R.string.alarm_list_empty);
+        } else {
+            final ClockAlarm.Next next = ClockAlarm.next(pref, provider(),
+                    System.currentTimeMillis());
+            if (next == null) {
+                alarm.setSummary(R.string.alarm_next_none);
+            } else {
+                final int text = pref.getLong(ClockAlarm.SENT_AT, 0) == next.at
+                    ? R.string.alarm_next_set
+                    : pref.getBoolean(ClockAlarm.FAILED, false)
+                        ? R.string.alarm_next_failed : R.string.alarm_next_waiting;
+                alarm.setSummary(getString(text, when(next.at) + ", "
+                            + ClockAlarm.label(getActivity(), next.spec)));
+            }
+        }
+        final boolean granted = Build.VERSION.SDK_INT < 23
+            || android.provider.Settings.canDrawOverlays(getActivity());
+        findPreference(Settings.PREF_ALARM_OVERLAY).setSummary(granted
+                ? R.string.alarm_overlay_granted : R.string.alarm_overlay_needed);
+    }
+
+    /* one row per alarm of the list, then the row that adds one */
+    private void fillAlarms() {
+        final SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(getActivity());
+        final boolean on = pref.getBoolean(Settings.PREF_ALARM, false);
+        final List<AlarmLogic.Spec> specs = ClockAlarm.specs(pref);
+        final long now = System.currentTimeMillis();
+        alarmList.removeAll();
+        for (int i = 0; i < specs.size(); i++) {
+            final int index = i;
+            final AlarmLogic.Spec spec = specs.get(i);
+            final long at = on ? ClockAlarm.nextFor(spec, pref, provider(), now) : 0;
+            final Preference row = new Preference(getActivity());
+            row.setPersistent(false);
+            row.setKey("jtt_alarm_row_" + i);
+            row.setOrder(i);
+            row.setTitle(ClockAlarm.label(getActivity(), spec));
+            row.setSummary(!on ? daysText(spec.days) : daysText(spec.days) + " \u00b7 " + (at == 0
+                        ? getString(R.string.alarm_row_none)
+                        : getString(R.string.alarm_row_next, when(at))));
+            row.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+                    @Override public boolean onPreferenceClick(Preference preference) {
+                        editAlarm(index);
+                        return true;
+                    }
+                });
+            alarmList.addPreference(row);
+            row.setEnabled(on);
+        }
+        alarmAdd.setOrder(specs.size());
+        alarmList.addPreference(alarmAdd);
+        alarmAdd.setEnabled(on);
+    }
+
+    /* Monday first */
+    private static final int[] WEEK = {Calendar.MONDAY, Calendar.TUESDAY, Calendar.WEDNESDAY,
+        Calendar.THURSDAY, Calendar.FRIDAY, Calendar.SATURDAY, Calendar.SUNDAY};
+
+    private Locale appLocale() {
+        return getResources().getConfiguration().locale;
+    }
+
+    private String daysText(int days) {
+        if (days == AlarmLogic.Spec.EVERY_DAY)
+            return getString(R.string.alarm_every_day);
+        final String[] names = new DateFormatSymbols(appLocale()).getShortWeekdays();
+        final StringBuilder out = new StringBuilder();
+        for (int d = 0; d < WEEK.length; d++)
+            if ((days >> d & 1) != 0)
+                out.append(out.length() > 0 ? " " : "").append(names[WEEK[d]]);
+        return out.toString();
+    }
+
+    private TextView caption(int text) {
+        final TextView view = new TextView(getActivity());
+        view.setText(text);
+        view.setPadding(0, (int) (12 * getResources().getDisplayMetrics().density), 0, 0);
+        return view;
+    }
+
+    private Spinner spinner(String[] names, int selected) {
+        final Spinner view = new Spinner(getActivity());
+        final ArrayAdapter<String> adapter = new ArrayAdapter<>(getActivity(),
+                android.R.layout.simple_spinner_item, names);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        view.setAdapter(adapter);
+        view.setSelection(Math.max(0, selected));
+        return view;
+    }
+
+    /* One alarm: its days and its moment.  index -1: a new one. */
+    private void editAlarm(final int index) {
+        final Activity a = getActivity();
+        final SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(a);
+        final List<AlarmLogic.Spec> specs = ClockAlarm.specs(pref);
+        final boolean isNew = index < 0 || index >= specs.size();
+        final AlarmLogic.Spec old = isNew
+            ? new AlarmLogic.Spec(AlarmLogic.Spec.EVERY_DAY, AlarmLogic.Spec.HOUR, 6, AlarmLogic.AT_CENTRE)
+            : specs.get(index);
+        final int pad = (int) (20 * getResources().getDisplayMetrics().density);
+        final LinearLayout box = new LinearLayout(a);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(pad, 0, pad, 0);
+
+        box.addView(caption(R.string.alarm_days));
+        final LinearLayout week = new LinearLayout(a);
+        final CheckBox[] days = new CheckBox[WEEK.length];
+        final String[] dayNames = new DateFormatSymbols(appLocale()).getShortWeekdays();
+        for (int d = 0; d < WEEK.length; d++) {
+            final LinearLayout cell = new LinearLayout(a);
+            cell.setOrientation(LinearLayout.VERTICAL);
+            cell.setGravity(Gravity.CENTER_HORIZONTAL);
+            final TextView name = new TextView(a);
+            name.setText(dayNames[WEEK[d]]);
+            name.setGravity(Gravity.CENTER);
+            days[d] = new CheckBox(a);
+            days[d].setChecked((old.days >> d & 1) != 0);
+            days[d].setContentDescription(dayNames[WEEK[d]]);
+            // the whole cell, name included, ticks the day
+            final CheckBox tick = days[d];
+            cell.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        tick.toggle();
+                    }
+                });
+            cell.addView(name);
+            cell.addView(days[d], new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            week.addView(cell, new LinearLayout.LayoutParams(
+                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        }
+        box.addView(week);
+
+        box.addView(caption(R.string.alarm_event));
+        final String[] eventValues = getResources().getStringArray(R.array.alarm_event_values);
+        final Spinner event = spinner(getResources().getStringArray(R.array.alarm_event_names),
+                Arrays.asList(eventValues).indexOf(old.event));
+        box.addView(event);
+
+        final String[] hourValues = getResources().getStringArray(R.array.alarm_hour_values);
+        final String[] hourNames = new String[hourValues.length];
+        final StringResources sr = RuntimeResources.get(a).getStringResources();
+        for (int i = 0; i < hourValues.length; i++) {
+            final int num = Integer.parseInt(hourValues[i]);
+            hourNames[i] = Hour.Glyphs[num] + " " + sr.getHrOf(num);
+        }
+        final TextView hourCaption = caption(R.string.alarm_hour);
+        final Spinner hour = spinner(hourNames,
+                Arrays.asList(hourValues).indexOf(String.valueOf(old.hour)));
+        final TextView pointCaption = caption(R.string.alarm_point);
+        final Spinner point = spinner(getResources().getStringArray(R.array.alarm_point_names),
+                old.point == AlarmLogic.AT_START ? 0 : 1);
+        box.addView(hourCaption);
+        box.addView(hour);
+        box.addView(pointCaption);
+        box.addView(point);
+        // hour and its moment matter only when the alarm follows the clock's hours
+        event.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override public void onItemSelected(AdapterView<?> parent, View v, int position, long id) {
+                    final int show = AlarmLogic.Spec.HOUR.equals(eventValues[position])
+                        ? View.VISIBLE : View.GONE;
+                    hourCaption.setVisibility(show);
+                    hour.setVisibility(show);
+                    pointCaption.setVisibility(show);
+                    point.setVisibility(show);
+                }
+                @Override public void onNothingSelected(AdapterView<?> parent) { }
+            });
+
+        final ScrollView scroll = new ScrollView(a);
+        scroll.addView(box);
+        final AlertDialog.Builder dialog = new AlertDialog.Builder(a)
+            .setTitle(isNew ? R.string.alarm_add : R.string.alarm_edit)
+            .setView(scroll)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int which) {
+                        int mask = 0;
+                        for (int i = 0; i < days.length; i++)
+                            if (days[i].isChecked())
+                                mask |= 1 << i;
+                        if (mask == 0) {
+                            Toast.makeText(a, R.string.alarm_days_needed, Toast.LENGTH_LONG).show();
+                            return;
+                        }
+                        final List<AlarmLogic.Spec> list = ClockAlarm.specs(pref);
+                        final AlarmLogic.Spec spec = new AlarmLogic.Spec(mask,
+                                eventValues[event.getSelectedItemPosition()],
+                                Integer.parseInt(hourValues[hour.getSelectedItemPosition()]),
+                                point.getSelectedItemPosition() == 0
+                                    ? AlarmLogic.AT_START : AlarmLogic.AT_CENTRE);
+                        if (isNew)
+                            list.add(spec);
+                        else if (index < list.size())
+                            list.set(index, spec);
+                        pref.edit().putString(Settings.PREF_ALARMS,
+                                AlarmLogic.formatSpecs(list)).apply();
+                    }
+                });
+        if (!isNew)
+            dialog.setNeutralButton(R.string.alarm_delete, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int which) {
+                        final List<AlarmLogic.Spec> list = ClockAlarm.specs(pref);
+                        if (index < list.size())
+                            list.remove(index);
+                        pref.edit().putString(Settings.PREF_ALARMS,
+                                AlarmLogic.formatSpecs(list)).apply();
+                    }
+                });
+        dialog.show();
+    }
+
+    /* weekday and time, in the app's language */
+    private String when(long timestamp) {
+        return new SimpleDateFormat("EEE", appLocale()).format(new Date(timestamp))
+            + " " + time(timestamp);
+    }
+
+    private String time(long timestamp) {
+        return android.text.format.DateFormat.getTimeFormat(getActivity())
+            .format(new Date(timestamp));
+    }
+
+    /* the going-to-bed mark, the access, and how the latest night went */
+    private void showSleepState() {
+        final SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(getActivity());
+        final long bedAt = pref.getLong(SleepTracker.BED_AT, 0);
+        findPreference(Settings.PREF_SLEEP_BED).setSummary(
+                System.currentTimeMillis() - bedAt < SleepLogic.WINDOW_MS
+                ? getString(R.string.sleep_bed_at, time(bedAt))
+                : getString(R.string.sleep_bed_ex));
+        findPreference(Settings.PREF_SLEEP_ACCESS).setSummary(
+                Build.VERSION.SDK_INT < 34 ? R.string.sleep_access_old
+                : SleepWriter.hasAccess(getActivity())
+                    ? R.string.sleep_access_granted : R.string.sleep_access_needed);
+        final String result = pref.getString(SleepTracker.RESULT, "");
+        final String[] r = result.split("\\|", 4);
+        String text = getString(R.string.sleep_last_nothing);
+        try {
+            if (r[0].equals("ok") && r.length == 4)
+                text = getString(R.string.sleep_last_ok, when(Long.parseLong(r[1])),
+                        time(Long.parseLong(r[2])), Integer.parseInt(r[3]));
+            else if (r[0].equals("none") && r.length >= 2)
+                text = getString(R.string.sleep_last_none, when(Long.parseLong(r[1])));
+            else if (r[0].equals("access") && r.length >= 2)
+                text = getString(R.string.sleep_last_access, when(Long.parseLong(r[1])));
+            else if (r[0].equals("error") && r.length >= 3)
+                text = getString(R.string.sleep_last_error, when(Long.parseLong(r[1])),
+                        result.split("\\|", 3)[2]);
+        } catch (NumberFormatException e) {
+            // a damaged note: show it as no record
+        }
+        findPreference(Settings.PREF_SLEEP_LAST).setSummary(text);
+    }
+
+    private void removeAlarmSound() {
+        final SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(getActivity());
+        final List<AlarmSounds.Sound> sounds =
+            AlarmSounds.parse(pref.getString(Settings.PREF_ALARM_SOUNDS, ""));
+        final CharSequence[] names = new CharSequence[sounds.size()];
+        for (int i = 0; i < names.length; i++)
+            names[i] = sounds.get(i).name;
+        new AlertDialog.Builder(getActivity())
+            .setTitle(R.string.alarm_sound_remove)
+            .setItems(names, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        pref.edit().putString(Settings.PREF_ALARM_SOUNDS, AlarmSounds.remove(
+                                    pref.getString(Settings.PREF_ALARM_SOUNDS, ""),
+                                    sounds.get(which).address)).apply();
+                    }
+                })
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
+    }
+
     @Override public void onStart() {
         super.onStart();
         ActionBar actionBar = getActivity().getActionBar();
@@ -87,13 +477,38 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
 
     @Override public boolean onPreferenceTreeClick(PreferenceScreen screen,
                                                    Preference preference) {
-        if (preference.getKey().equals(Settings.PREF_LOCATION)) {
+        if (Settings.PREF_LOCATION.equals(preference.getKey())) {
             LocationFragment f = new LocationFragment();
             f.setChangeListener(this);
             getFragmentManager().beginTransaction()
                 .replace(android.R.id.content, f)
                 .addToBackStack("location")
                 .commit();
+            return true;
+        }
+        if (Settings.PREF_ALARM_ADD.equals(preference.getKey())) {
+            editAlarm(-1);
+            return true;
+        }
+        if (Settings.PREF_ALARM_SOUND_ADD.equals(preference.getKey())) {
+            startActivity(new Intent(getActivity(), AddSoundActivity.class));
+            return true;
+        }
+        if (Settings.PREF_ALARM_SOUND_REMOVE.equals(preference.getKey())) {
+            removeAlarmSound();
+            return true;
+        }
+        if (Settings.PREF_SLEEP_BED.equals(preference.getKey())) {
+            startActivity(new Intent(getActivity(), BedtimeActivity.class));
+            return true;
+        }
+        if (Settings.PREF_SLEEP_ACCESS.equals(preference.getKey()) && Build.VERSION.SDK_INT >= 34) {
+            getActivity().requestPermissions(new String[] {SleepWriter.PERMISSION}, 0);
+            return true;
+        }
+        if (Settings.PREF_ALARM_OVERLAY.equals(preference.getKey()) && Build.VERSION.SDK_INT >= 23) {
+            startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:" + getActivity().getPackageName())));
             return true;
         }
         return super.onPreferenceTreeClick(screen, preference);

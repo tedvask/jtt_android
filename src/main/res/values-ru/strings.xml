@@ -60,6 +60,86 @@
     <string name="quiet_from">Тихо с</string>
     <string name="quiet_to">Тихо до</string>
 
+    <string name="alarm_category">Будильник</string>
+    <string name="alarm">Заводить будильник в Clock</string>
+    <string name="alarm_ex">Будильник приложения Clock сам ставится на ближайший момент из списка ниже</string>
+    <string name="alarm_hour">Час</string>
+    <string name="alarm_point">Момент часа</string>
+    <string-array name="alarm_point_names">
+        <item>Начало часа (граница)</item>
+        <item>Середина часа (звон)</item>
+    </string-array>
+    <string name="alarm_boundary_short">граница</string>
+    <string name="alarm_sound">Звук</string>
+    <string name="alarm_sound_default">Обычная мелодия Clock</string>
+    <string name="alarm_sound_add">Добавить звук из Spotify</string>
+    <string name="alarm_sound_add_ex">Вставьте ссылку здесь или в Spotify выберите «Поделиться» и это приложение</string>
+    <string name="alarm_sound_remove">Убрать звук из списка</string>
+    <string name="alarm_sound_link">Ссылка Spotify на плейлист, альбом или трек</string>
+    <string name="alarm_sound_name">Название в списке</string>
+    <string name="alarm_sound_bad">Не нашлось ссылки Spotify на плейлист, альбом или трек</string>
+    <string name="alarm_sound_added">Добавлено в звуки будильника: %s</string>
+    <string name="alarm_sound_share">Звук будильника (JTT)</string>
+    <string name="alarm_ramp">Плавное нарастание громкости</string>
+    <string-array name="alarm_ramp_names">
+        <item>Выключено</item>
+        <item>За 30 секунд</item>
+        <item>За 60 секунд</item>
+        <item>За 2 минуты</item>
+    </string-array>
+    <string name="alarm_next_set">Следующий: %s. Заведён в Clock.</string>
+    <string name="alarm_next_waiting">Следующий: %s. В Clock появится меньше чем за 20 часов.</string>
+    <string name="alarm_next_failed">Следующий: %s. Clock его не принял: дайте разрешение ниже или один раз откройте это приложение.</string>
+    <string name="alarm_overlay">Разрешение обращаться к Clock из фона</string>
+    <string name="alarm_overlay_granted">Выдано</string>
+    <string name="alarm_overlay_needed">Нужно: нажмите и разрешите показ поверх других приложений</string>
+    <string name="alarm_failed_title">Будильник не заведён в Clock</string>
+    <string name="alarm_failed_text">Clock не принял завтрашний будильник из фона. Нажмите, чтобы открыть часы: он заведётся сразу.</string>
+    <string name="alarm_event">Время будильника</string>
+    <string-array name="alarm_event_names">
+        <item>Час японских часов</item>
+        <item>Астрономические сумерки (18°)</item>
+        <item>Морские сумерки (12°)</item>
+        <item>Рассвет по Эдо (7°22′)</item>
+        <item>Гражданские сумерки (6°)</item>
+        <item>Восход солнца</item>
+    </string-array>
+    <string name="alarm_next_none">Такого момента в ближайшие дни нет: солнце не опускается так низко. Будильник не ставится.</string>
+    <string name="alarm_list">Когда будить</string>
+    <string name="alarm_add">Добавить будильник</string>
+    <string name="alarm_edit">Будильник</string>
+    <string name="alarm_delete">Удалить</string>
+    <string name="alarm_days">Дни недели</string>
+    <string name="alarm_every_day">каждый день</string>
+    <string name="alarm_days_needed">Отметьте хотя бы один день</string>
+    <string name="alarm_row_next">ближайший: %s</string>
+    <string name="alarm_row_none">в ближайшие дни такого момента нет</string>
+    <string name="alarm_list_empty">Будильников нет: добавьте хотя бы один ниже</string>
+    <string name="alarm_sound_category">Звук будильника</string>
+    <string name="sleep_category">Сон</string>
+    <string name="sleep">Записывать сон</string>
+    <string name="sleep_ex">От отхода ко сну до звонка будильника, в Health Connect; оттуда запись берёт Google Fit</string>
+    <string name="sleep_start">Начало сна</string>
+    <string-array name="sleep_start_names">
+        <item>Только по кнопке «Ложусь»</item>
+        <item>По блокировке экрана</item>
+    </string-array>
+    <string name="sleep_bed">Ложусь</string>
+    <string name="sleep_bed_ex">Нажмите перед сном. То же действие есть по долгому нажатию на значок часов.</string>
+    <string name="sleep_bed_at">Отмечено в %s. Нажмите ещё раз, чтобы отметить заново.</string>
+    <string name="sleep_bed_marked">Отмечено: ложусь в %s</string>
+    <string name="sleep_off">Запись сна выключена в настройках часов</string>
+    <string name="sleep_access">Доступ к Health Connect</string>
+    <string name="sleep_access_granted">Выдан</string>
+    <string name="sleep_access_needed">Нужен: нажмите и разрешите запись сна</string>
+    <string name="sleep_access_old">Нужен Android 14 или новее</string>
+    <string name="sleep_last">Последняя ночь</string>
+    <string name="sleep_last_nothing">Записей пока нет</string>
+    <string name="sleep_last_ok">%1$s – %2$s, пробуждений: %3$d. Записано.</string>
+    <string name="sleep_last_none">Будильник %s: начало сна определить не удалось, запись не сделана</string>
+    <string name="sleep_last_access">Будильник %s: нет доступа к Health Connect, запись не сделана</string>
+    <string name="sleep_last_error">Будильник %1$s: Health Connect не принял запись (%2$s)</string>
+
     <string-array name="hour_name_option_names">
         <item>По умолчанию</item>
         <item>Ромадзи</item>

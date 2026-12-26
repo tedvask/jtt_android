@@ -132,4 +132,84 @@
     <string name="widget_dusk">暮 %s</string>
     <string name="widget_dawn">明 %s</string>
     <string name="widget_till">〜%s</string>
+
+    <string name="alarm_category">目覚まし</string>
+    <string name="alarm">Clockにアラームを設定する</string>
+    <string name="alarm_ex">時計アプリ（Clock）のアラームを、下のリストで一番近い時刻に自動で設定します</string>
+    <string name="alarm_hour">刻</string>
+    <string name="alarm_point">刻のどの時点か</string>
+    <string-array name="alarm_point_names">
+        <item>刻の始め（境目）</item>
+        <item>正刻（鐘）</item>
+    </string-array>
+    <string name="alarm_boundary_short">境目</string>
+    <string name="alarm_sound">音</string>
+    <string name="alarm_sound_default">Clockの標準の音</string>
+    <string name="alarm_sound_add">Spotifyから音を追加</string>
+    <string name="alarm_sound_add_ex">ここにリンクを貼るか、Spotifyで「共有」からこのアプリを選びます</string>
+    <string name="alarm_sound_remove">リストから音を削除</string>
+    <string name="alarm_sound_link">プレイリスト、アルバム、曲のSpotifyリンク</string>
+    <string name="alarm_sound_name">リストでの名前</string>
+    <string name="alarm_sound_bad">プレイリスト、アルバム、曲のSpotifyリンクが見つかりません</string>
+    <string name="alarm_sound_added">アラーム音に追加しました: %s</string>
+    <string name="alarm_sound_share">アラーム音 (JTT)</string>
+    <string name="alarm_ramp">音量を徐々に上げる</string>
+    <string-array name="alarm_ramp_names">
+        <item>オフ</item>
+        <item>30秒かけて</item>
+        <item>60秒かけて</item>
+        <item>2分かけて</item>
+    </string-array>
+    <string name="alarm_next_set">次回: %s。Clockに設定済み。</string>
+    <string name="alarm_next_waiting">次回: %s。鳴る20時間前を切るとClockに現れます。</string>
+    <string name="alarm_next_failed">次回: %s。Clockが受け付けませんでした。下の権限を許可するか、このアプリを一度開いてください。</string>
+    <string name="alarm_overlay">バックグラウンドからClockを呼び出す権限</string>
+    <string name="alarm_overlay_granted">許可済み</string>
+    <string name="alarm_overlay_needed">必要: タップして「他のアプリの上に重ねて表示」を許可してください</string>
+    <string name="alarm_failed_title">アラームがClockに設定されていません</string>
+    <string name="alarm_failed_text">Clockがバックグラウンドからの明日のアラームを受け付けませんでした。タップして時計を開くと、すぐに設定されます。</string>
+    <string name="alarm_event">アラームの時刻</string>
+    <string-array name="alarm_event_names">
+        <item>和時計の刻</item>
+        <item>天文薄明の始まり（18°）</item>
+        <item>航海薄明の始まり（12°）</item>
+        <item>江戸の明け六つ（7°22′）</item>
+        <item>市民薄明の始まり（6°）</item>
+        <item>日の出</item>
+    </string-array>
+    <string name="alarm_next_none">今後数日、その時刻はありません（太陽がそこまで沈みません）。アラームは設定されません。</string>
+    <string name="alarm_list">起こす時刻</string>
+    <string name="alarm_add">アラームを追加</string>
+    <string name="alarm_edit">アラーム</string>
+    <string name="alarm_delete">削除</string>
+    <string name="alarm_days">曜日</string>
+    <string name="alarm_every_day">毎日</string>
+    <string name="alarm_days_needed">少なくとも1日を選んでください</string>
+    <string name="alarm_row_next">次回: %s</string>
+    <string name="alarm_row_none">今後数日、その時刻はありません</string>
+    <string name="alarm_list_empty">アラームがありません。下で1つ以上追加してください</string>
+    <string name="alarm_sound_category">アラーム音</string>
+    <string name="sleep_category">睡眠</string>
+    <string name="sleep">睡眠を記録する</string>
+    <string name="sleep_ex">就寝からアラームまでをHealth Connectに記録します。Google Fitはそこから読み取ります</string>
+    <string name="sleep_start">睡眠の開始</string>
+    <string-array name="sleep_start_names">
+        <item>「就寝」ボタンのみ</item>
+        <item>画面ロックから</item>
+    </string-array>
+    <string name="sleep_bed">就寝</string>
+    <string name="sleep_bed_ex">寝る前にタップします。アプリアイコンの長押しメニューにも同じ操作があります。</string>
+    <string name="sleep_bed_at">%sに記録しました。もう一度タップすると記録し直します。</string>
+    <string name="sleep_bed_marked">記録しました: %sに就寝</string>
+    <string name="sleep_off">睡眠の記録は時計の設定でオフになっています</string>
+    <string name="sleep_access">Health Connectへのアクセス</string>
+    <string name="sleep_access_granted">許可済み</string>
+    <string name="sleep_access_needed">必要: タップして睡眠の書き込みを許可してください</string>
+    <string name="sleep_access_old">Android 14以降が必要です</string>
+    <string name="sleep_last">直近の夜</string>
+    <string name="sleep_last_nothing">まだ記録がありません</string>
+    <string name="sleep_last_ok">%1$s – %2$s、中途覚醒: %3$d回。記録しました。</string>
+    <string name="sleep_last_none">%sのアラーム: 睡眠の開始がわからず、記録していません</string>
+    <string name="sleep_last_access">%sのアラーム: Health Connectにアクセスできず、記録していません</string>
+    <string name="sleep_last_error">%1$sのアラーム: Health Connectが記録を受け付けませんでした（%2$s）</string>
 </resources>

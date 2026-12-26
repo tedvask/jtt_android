@@ -18,6 +18,26 @@ public class Settings {
     public static final String PREF_QUIET_FROM = "jtt_quiet_from";
     public static final String PREF_QUIET_TO = "jtt_quiet_to";
 
+    /* wake-up alarm handed over to the system Clock app */
+    public static final String PREF_ALARM = "jtt_alarm";
+    public static final String PREF_ALARM_HOUR = "jtt_alarm_hour";
+    public static final String PREF_ALARM_POINT = "jtt_alarm_point";
+    public static final String PREF_ALARM_SOUND = "jtt_alarm_sound";
+    public static final String PREF_ALARM_SOUNDS = "jtt_alarm_sounds";
+    public static final String PREF_ALARM_RAMP = "jtt_alarm_ramp";
+    public static final String PREF_ALARM_SOUND_ADD = "jtt_alarm_sound_add";
+    public static final String PREF_ALARM_SOUND_REMOVE = "jtt_alarm_sound_remove";
+    public static final String PREF_ALARM_OVERLAY = "jtt_alarm_overlay";
+    public static final String PREF_ALARM_EVENT = "jtt_alarm_event";
+    public static final String PREF_ALARMS = "jtt_alarms";
+    public static final String PREF_ALARM_LIST = "jtt_alarm_list";
+    public static final String PREF_ALARM_ADD = "jtt_alarm_add";
+    public static final String PREF_SLEEP = "jtt_sleep";
+    public static final String PREF_SLEEP_START = "jtt_sleep_start";
+    public static final String PREF_SLEEP_BED = "jtt_sleep_bed";
+    public static final String PREF_SLEEP_ACCESS = "jtt_sleep_access";
+    public static final String PREF_SLEEP_LAST = "jtt_sleep_last";
+
     /* quiet bounds in minutes since midnight; legacy values were bare
      * hours ("23"), new ones are "HH:MM" - both parse transparently */
     public static int getQuietFromMinutes(android.content.SharedPreferences pref) {

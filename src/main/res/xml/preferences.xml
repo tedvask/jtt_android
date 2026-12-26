@@ -97,6 +97,96 @@
 
   </PreferenceCategory>
 
+  <PreferenceCategory android:title="@string/alarm_category" >
+
+    <CheckBoxPreference
+        android:defaultValue="false"
+        android:key="jtt_alarm"
+        android:summary="@string/alarm_ex"
+        android:title="@string/alarm" />
+
+  </PreferenceCategory>
+
+  <!-- one row per alarm is put here by the settings screen -->
+  <PreferenceCategory
+      android:key="jtt_alarm_list"
+      android:title="@string/alarm_list" >
+
+    <Preference
+        android:key="jtt_alarm_add"
+        android:title="@string/alarm_add" />
+
+  </PreferenceCategory>
+
+  <PreferenceCategory android:title="@string/alarm_sound_category" >
+
+    <ListPreference
+        android:defaultValue=""
+        android:dependency="jtt_alarm"
+        android:key="jtt_alarm_sound"
+        android:title="@string/alarm_sound" />
+
+    <Preference
+        android:dependency="jtt_alarm"
+        android:key="jtt_alarm_sound_add"
+        android:summary="@string/alarm_sound_add_ex"
+        android:title="@string/alarm_sound_add" />
+
+    <Preference
+        android:dependency="jtt_alarm"
+        android:key="jtt_alarm_sound_remove"
+        android:title="@string/alarm_sound_remove" />
+
+    <ListPreference
+        android:defaultValue="60"
+        android:dependency="jtt_alarm"
+        android:entries="@array/alarm_ramp_names"
+        android:entryValues="@array/alarm_ramp_values"
+        android:key="jtt_alarm_ramp"
+        android:title="@string/alarm_ramp" />
+
+    <Preference
+        android:dependency="jtt_alarm"
+        android:key="jtt_alarm_overlay"
+        android:title="@string/alarm_overlay" />
+
+  </PreferenceCategory>
+
+  <PreferenceCategory android:title="@string/sleep_category" >
+
+    <CheckBoxPreference
+        android:defaultValue="false"
+        android:dependency="jtt_alarm"
+        android:key="jtt_sleep"
+        android:summary="@string/sleep_ex"
+        android:title="@string/sleep" />
+
+    <ListPreference
+        android:defaultValue="1"
+        android:dependency="jtt_sleep"
+        android:entries="@array/sleep_start_names"
+        android:entryValues="@array/sleep_start_values"
+        android:key="jtt_sleep_start"
+        android:title="@string/sleep_start" />
+
+    <Preference
+        android:dependency="jtt_sleep"
+        android:key="jtt_sleep_bed"
+        android:title="@string/sleep_bed" />
+
+    <Preference
+        android:dependency="jtt_sleep"
+        android:key="jtt_sleep_access"
+        android:title="@string/sleep_access" />
+
+    <Preference
+        android:dependency="jtt_sleep"
+        android:key="jtt_sleep_last"
+        android:selectable="false"
+        android:title="@string/sleep_last" />
+
+  </PreferenceCategory>
+
   <PreferenceCategory android:title="@string/appearance" >
 
     <CheckBoxPreference

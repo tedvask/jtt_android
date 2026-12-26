@@ -58,6 +58,86 @@
     <string name="quiet_from">Quiet from</string>
     <string name="quiet_to">Quiet until</string>
 
+    <string name="alarm_category">Wake-up alarm</string>
+    <string name="alarm">Set the alarm in Clock</string>
+    <string name="alarm_ex">The alarm of the Clock app sets itself to the nearest moment of the list below</string>
+    <string name="alarm_hour">Hour</string>
+    <string name="alarm_point">Moment of the hour</string>
+    <string-array name="alarm_point_names">
+        <item>Start of the hour (boundary)</item>
+        <item>Centre of the hour (bell)</item>
+    </string-array>
+    <string name="alarm_boundary_short">boundary</string>
+    <string name="alarm_sound">Sound</string>
+    <string name="alarm_sound_default">Default sound of Clock</string>
+    <string name="alarm_sound_add">Add a sound from Spotify</string>
+    <string name="alarm_sound_add_ex">Paste a link here, or in Spotify choose Share and then this app</string>
+    <string name="alarm_sound_remove">Remove a sound from the list</string>
+    <string name="alarm_sound_link">Spotify link to a playlist, album or track</string>
+    <string name="alarm_sound_name">Name in the list</string>
+    <string name="alarm_sound_bad">No Spotify link to a playlist, album or track found</string>
+    <string name="alarm_sound_added">Added to alarm sounds: %s</string>
+    <string name="alarm_sound_share">Alarm sound (JTT)</string>
+    <string name="alarm_ramp">Raise the volume gradually</string>
+    <string-array name="alarm_ramp_names">
+        <item>Off</item>
+        <item>Over 30 seconds</item>
+        <item>Over 60 seconds</item>
+        <item>Over 2 minutes</item>
+    </string-array>
+    <string name="alarm_next_set">Next: %s. Set in Clock.</string>
+    <string name="alarm_next_waiting">Next: %s. It will appear in Clock less than 20 hours before.</string>
+    <string name="alarm_next_failed">Next: %s. Clock did not take it: grant the permission below, or open this app once.</string>
+    <string name="alarm_overlay">Permission to reach Clock from the background</string>
+    <string name="alarm_overlay_granted">Granted</string>
+    <string name="alarm_overlay_needed">Needed: tap and allow display over other apps</string>
+    <string name="alarm_failed_title">The alarm is not set in Clock</string>
+    <string name="alarm_failed_text">Clock did not take tomorrow\'s alarm from the background. Tap to open the clock: it will be set at once.</string>
+    <string name="alarm_event">Alarm time</string>
+    <string-array name="alarm_event_names">
+        <item>Hour of the Japanese clock</item>
+        <item>Astronomical dawn (18°)</item>
+        <item>Nautical dawn (12°)</item>
+        <item>Edo dawn (7°22′)</item>
+        <item>Civil dawn (6°)</item>
+        <item>Sunrise</item>
+    </string-array>
+    <string name="alarm_next_none">There is no such moment in the coming days: the sun does not get that deep. No alarm is set.</string>
+    <string name="alarm_list">When to wake</string>
+    <string name="alarm_add">Add an alarm</string>
+    <string name="alarm_edit">Alarm</string>
+    <string name="alarm_delete">Delete</string>
+    <string name="alarm_days">Days of the week</string>
+    <string name="alarm_every_day">every day</string>
+    <string name="alarm_days_needed">Tick at least one day</string>
+    <string name="alarm_row_next">next: %s</string>
+    <string name="alarm_row_none">no such moment in the coming days</string>
+    <string name="alarm_list_empty">No alarms: add at least one below</string>
+    <string name="alarm_sound_category">Alarm sound</string>
+    <string name="sleep_category">Sleep</string>
+    <string name="sleep">Record sleep</string>
+    <string name="sleep_ex">From going to bed to the alarm, into Health Connect; Google Fit takes it from there</string>
+    <string name="sleep_start">Start of sleep</string>
+    <string-array name="sleep_start_names">
+        <item>Only by the Going to bed button</item>
+        <item>By the screen lock</item>
+    </string-array>
+    <string name="sleep_bed">Going to bed</string>
+    <string name="sleep_bed_ex">Tap before sleep. The same action is in the long-press menu of the app icon.</string>
+    <string name="sleep_bed_at">Marked at %s. Tap again to mark anew.</string>
+    <string name="sleep_bed_marked">Marked: going to bed at %s</string>
+    <string name="sleep_off">Sleep recording is switched off in the clock settings</string>
+    <string name="sleep_access">Access to Health Connect</string>
+    <string name="sleep_access_granted">Granted</string>
+    <string name="sleep_access_needed">Needed: tap and allow writing sleep</string>
+    <string name="sleep_access_old">Needs Android 14 or newer</string>
+    <string name="sleep_last">Latest night</string>
+    <string name="sleep_last_nothing">No records yet</string>
+    <string name="sleep_last_ok">%1$s – %2$s, awakenings: %3$d. Written.</string>
+    <string name="sleep_last_none">Alarm of %s: could not tell when sleep began, nothing written</string>
+    <string name="sleep_last_access">Alarm of %s: no access to Health Connect, nothing written</string>
+    <string name="sleep_last_error">Alarm of %1$s: Health Connect did not take the record (%2$s)</string>
+
     <string-array name="hour_name_option_names">
         <item>Default</item>
         <item>Romaji</item>

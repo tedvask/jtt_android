@@ -13,7 +13,11 @@ import android.content.pm.PackageManager;
 import android.health.connect.HealthConnectException;
 import android.health.connect.HealthConnectManager;
 import android.health.connect.InsertRecordsResponse;
+import android.health.connect.ReadRecordsRequestUsingFilters;
+import android.health.connect.ReadRecordsResponse;
 import android.health.connect.RecordIdFilter;
+import android.health.connect.TimeInstantRangeFilter;
+import android.health.connect.datatypes.DataOrigin;
 import android.health.connect.datatypes.Metadata;
 import android.health.connect.datatypes.Record;
 import android.health.connect.datatypes.SleepSessionRecord;
@@ -39,8 +43,46 @@ class SleepWriter {
 
     /* The id is made from the alarm's moment, so writing the same night
      * twice replaces the record instead of doubling it. */
-    static void write(Context context, SleepLogic.Night night, Done done) {
-        insert(context, record(night, "jtt-sleep-" + night.end), done);
+    static void write(final Context context, final SleepLogic.Night night, final Done done) {
+        insert(context, record(night, "jtt-sleep-" + night.end), new Done() {
+                @Override public void done(String error) {
+                    done.done(error);
+                    if (error == null)
+                        logStored(context, night.end - 36 * 60 * 60 * 1000L, night.end + 60 * 1000L);
+                }
+            });
+    }
+
+    /* For the log: our own records that begin in the given stretch, as
+     * the store holds them now - one per night if all went well.  An
+     * app may read back what it wrote without a permission to read. */
+    private static void logStored(Context context, long from, long to) {
+        final HealthConnectManager hc = context.getSystemService(HealthConnectManager.class);
+        final ReadRecordsRequestUsingFilters<SleepSessionRecord> request =
+            new ReadRecordsRequestUsingFilters.Builder<>(SleepSessionRecord.class)
+                .setTimeRangeFilter(new TimeInstantRangeFilter.Builder()
+                        .setStartTime(Instant.ofEpochMilli(from))
+                        .setEndTime(Instant.ofEpochMilli(to)).build())
+                .addDataOrigins(new DataOrigin.Builder()
+                        .setPackageName(context.getPackageName()).build())
+                .build();
+        try {
+            hc.readRecords(request, context.getMainExecutor(),
+                    new OutcomeReceiver<ReadRecordsResponse<SleepSessionRecord>, HealthConnectException>() {
+                        @Override public void onResult(ReadRecordsResponse<SleepSessionRecord> response) {
+                            Log.i(TAG, "In Health Connect from us: " + response.getRecords().size() + " record(s)");
+                            for (SleepSessionRecord r : response.getRecords())
+                                Log.i(TAG, "  " + r.getStartTime() + " - " + r.getEndTime()
+                                        + ", stages: " + r.getStages().size()
+                                        + ", id " + r.getMetadata().getClientRecordId());
+                        }
+                        @Override public void onError(HealthConnectException e) {
+                            Log.w(TAG, "Could not read our records back: " + e.getMessage());
+                        }
+                    });
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Could not read our records back: " + e.getMessage());
+        }
     }
 
     private static SleepSessionRecord record(SleepLogic.Night night, String id) {

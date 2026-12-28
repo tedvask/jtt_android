@@ -87,6 +87,17 @@ public class SleepLogicTest {
         assertTrue(n.awake.isEmpty());
     }
 
+    /* the phone lay untouched all evening; five minutes with it before
+     * sleep are still the evening, a shorter look counts as waking up */
+    @Test public void lookBeforeSleepAfterAQuietEvening() {
+        final Night evening = byLock(use(18, 0, 19, 0), use(22, 15, 22, 20));
+        assertEquals(t(22, 20), evening.start);
+        assertTrue(evening.awake.isEmpty());
+        final Night woke = byLock(use(18, 0, 19, 0), use(22, 15, 22, 19));
+        assertEquals(t(19, 0), woke.start);
+        assertEquals(1, woke.awake.size());
+    }
+
     @Test public void twoAwakenings() {
         final Night n = byLock(EVENING, use(26, 0, 26, 3), use(29, 0, 29, 5));
         assertEquals(t(23, 30), n.start);

@@ -45,8 +45,12 @@ class SleepTracker extends BroadcastReceiver implements ClockAlarm.Rang {
         final IntentFilter filter = new IntentFilter(Intent.ACTION_USER_PRESENT);
         filter.addAction(Intent.ACTION_SCREEN_OFF);
         filter.addAction(Intent.ACTION_SCREEN_ON); // for a phone without a lock screen
+        // Exported on purpose: the unlock notice comes from the lock
+        // screen (System UI), which Android counts as another app, and
+        // a receiver that is not exported never gets it.  All three
+        // notices are protected: only the system can send them.
         if (Build.VERSION.SDK_INT >= 33)
-            context.registerReceiver(this, filter, Context.RECEIVER_NOT_EXPORTED);
+            context.registerReceiver(this, filter, Context.RECEIVER_EXPORTED);
         else
             context.registerReceiver(this, filter);
         // the service may have been away for a moment: bring the log

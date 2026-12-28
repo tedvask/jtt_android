@@ -15,10 +15,10 @@ public class SleepLogic {
 
     /* a use this long before the night's main stretch is the evening,
      * not an awakening */
-    public static final long LONG_USE_MS = 5 * 60 * 1000L;
+    public static final long LONG_USE_MS = 3 * 60 * 1000L;
     /* the phone must have lain untouched this long before a short use
      * for that use to count as an awakening and not as the evening */
-    public static final long ASLEEP_GAP_MS = 2 * 60 * 60 * 1000L;
+    public static final long ASLEEP_GAP_MS = 3 * 60 * 60 * 1000L;
     /* shorter than this is not a night */
     public static final long MIN_SLEEP_MS = 60 * 60 * 1000L;
     /* a night begins no earlier than this before the alarm */

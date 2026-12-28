@@ -87,21 +87,32 @@ public class SleepLogicTest {
         assertTrue(n.awake.isEmpty());
     }
 
-    /* the phone lay untouched all evening; five minutes with it before
+    /* the phone lay untouched all evening; three minutes with it before
      * sleep are still the evening, a shorter look counts as waking up */
     @Test public void lookBeforeSleepAfterAQuietEvening() {
-        final Night evening = byLock(use(18, 0, 19, 0), use(22, 15, 22, 20));
-        assertEquals(t(22, 20), evening.start);
+        final Night evening = byLock(use(18, 0, 19, 0), use(22, 15, 22, 18));
+        assertEquals(t(22, 18), evening.start);
         assertTrue(evening.awake.isEmpty());
-        final Night woke = byLock(use(18, 0, 19, 0), use(22, 15, 22, 19));
+        final Night woke = byLock(use(18, 0, 19, 0), use(22, 15, 22, 17));
         assertEquals(t(19, 0), woke.start);
         assertEquals(1, woke.awake.size());
     }
 
+    /* two short looks, each after three hours of sleep, with the
+     * longest stretch last: the night still starts in the evening */
     @Test public void twoAwakenings() {
-        final Night n = byLock(EVENING, use(26, 0, 26, 3), use(29, 0, 29, 5));
-        assertEquals(t(23, 30), n.start);
+        final Night n = byLock(use(20, 0, 21, 0), use(24, 10, 24, 12), use(27, 20, 27, 22));
+        assertEquals(t(21, 0), n.start);
         assertEquals(2, n.awake.size());
+    }
+
+    /* the price of the three-hour rule: a look sooner than that after
+     * falling asleep, with the longer stretch after it, reads as still
+     * being up */
+    @Test public void lookSoonAfterFallingAsleepMovesTheStart() {
+        final Night n = byLock(EVENING, use(25, 30, 25, 32));
+        assertEquals(t(25, 32), n.start);
+        assertTrue(n.awake.isEmpty());
     }
 
     @Test public void noNightWithoutALongQuietStretch() {

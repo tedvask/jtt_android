@@ -58,6 +58,134 @@
     <string name="quiet_from">Quiet from</string>
     <string name="quiet_to">Quiet until</string>
 
+    <string name="alarm_category">Wake-up alarm</string>
+    <string name="alarm">Wake-up alarm in Google Clock</string>
+    <string name="alarm_ex">Keeps one alarm in the Google Clock app, set to the next time from the list below</string>
+    <string name="alarm_clock_missing">Needs the Google Clock app. It is not installed on this phone.</string>
+    <string name="alarm_hour">Hour</string>
+    <string name="alarm_point">Moment of the hour</string>
+    <string-array name="alarm_point_names">
+        <item>Start of the hour (boundary)</item>
+        <item>Centre of the hour (bell)</item>
+    </string-array>
+    <string name="alarm_boundary_short">boundary</string>
+    <string name="alarm_sound">Sound</string>
+    <string name="alarm_sound_default">Google Clock default</string>
+    <string name="alarm_sound_add">Add music from Spotify</string>
+    <string name="alarm_sound_add_ex">Paste a link, or in Spotify tap Share and choose this app</string>
+    <string name="alarm_sound_remove">Remove a sound from the list</string>
+    <string name="alarm_sound_link">Spotify link to a playlist, album or track</string>
+    <string name="alarm_sound_name">Name in the list</string>
+    <string name="alarm_sound_bad">This is not a Spotify link to a playlist, album or track</string>
+    <string name="alarm_sound_added">Added to alarm sounds: %s</string>
+    <string name="alarm_sound_share">Alarm sound (JTT)</string>
+    <string name="alarm_ramp">Raise the volume gradually</string>
+    <string-array name="alarm_ramp_names">
+        <item>Off</item>
+        <item>Over 30 seconds</item>
+        <item>Over 60 seconds</item>
+        <item>Over 2 minutes</item>
+    </string-array>
+    <string name="alarm_next_set">Next: %s. Already set in Google Clock.</string>
+    <string name="alarm_next_waiting">Next: %s. It goes to Google Clock 20 hours before it rings.</string>
+    <string name="alarm_next_failed">Next: %s. Google Clock did not accept it while this app was closed. Allow “Display over other apps” below, or open this app once.</string>
+    <string name="alarm_overlay">Display over other apps</string>
+    <string name="alarm_overlay_needed">Not allowed: tap to allow. Android requires this before a closed app may set an alarm. The app draws nothing over your screen.</string>
+    <string name="alarm_failed_title">The wake-up alarm is not set</string>
+    <string name="alarm_failed_text">Google Clock did not accept the alarm while this app was closed. Tap to open the app: the alarm will be set right away.</string>
+    <string name="alarm_event">Alarm time</string>
+    <string-array name="alarm_event_names">
+        <item>Hour of the Japanese clock</item>
+        <item>Astronomical dawn (18°)</item>
+        <item>Nautical dawn (12°)</item>
+        <item>Edo dawn (7°22′)</item>
+        <item>Civil dawn (6°)</item>
+        <item>Sunrise</item>
+    </string-array>
+    <string name="alarm_next_none">No alarm: in the coming days the sun does not go that far below the horizon.</string>
+    <string name="alarm_list">When to wake</string>
+    <string name="alarm_add">Add an alarm</string>
+    <string name="alarm_edit">Alarm</string>
+    <string name="alarm_delete">Delete</string>
+    <string name="alarm_days">Days of the week</string>
+    <string name="alarm_every_day">every day</string>
+    <string name="alarm_days_needed">Choose at least one day</string>
+    <string name="alarm_row_next">next: %s</string>
+    <string name="alarm_row_none">not in the coming days</string>
+    <string name="alarm_list_empty">The list is empty: add an alarm below</string>
+    <string name="alarm_sound_category">Alarm sound</string>
+    <string name="sleep_category">Sleep</string>
+    <string name="sleep">Record sleep</string>
+    <string name="sleep_ex">Saves your sleep to Health Connect, where Google Fit and other apps can read it</string>
+    <string name="sleep_bed">Going to bed</string>
+    <string name="sleep_up">I am up</string>
+    <string name="sleep_bed_ex">Tap when you lie down and again when you get up. An alarm that rings ends the sleep for you. The Sleep tile does the same.</string>
+    <string name="sleep_tile">Sleep</string>
+    <string name="sleep_shortcut">Sleep: lie down or get up</string>
+    <string name="sleep_since">since %s</string>
+    <string name="sleep_on_title">Recording sleep since %s</string>
+    <string name="sleep_discard">Discard</string>
+    <string name="sleep_saved">Sleep saved: %1$s – %2$s</string>
+    <string name="sleep_short">Shorter than 5 minutes: not saved</string>
+    <string name="sleep_discarded">Sleep not saved</string>
+    <string name="sleep_no_access">No access to Health Connect: sleep not saved</string>
+    <string name="sleep_refused">Health Connect did not accept the record: sleep not saved</string>
+    <string name="sleep_off">Sleep recording is off. Turn it on in this app\'s settings.</string>
+    <string name="sleep_tile_add">Quick Settings tile</string>
+    <string name="sleep_tile_add_ex">Tap to add the Sleep tile next to Wi‑Fi and airplane mode</string>
+    <string name="sleep_tile_add_manual">Open Quick Settings, tap the pencil and drag the Sleep tile up</string>
+    <string name="sleep_tile_added">The Sleep tile is already there</string>
+    <string name="sleep_auto">Detect night sleep automatically</string>
+    <string name="sleep_auto_ex">For nights when you did not tap Going to bed: sleep runs from when you put the phone down for the night to the morning alarm</string>
+    <string name="sleep_access">Access to Health Connect</string>
+    <string name="sleep_access_needed">Not allowed: tap to allow writing sleep. The app only writes your sleep there. It reads no other data and sends nothing anywhere.</string>
+    <string name="sleep_access_old">Needs Android 14 or newer</string>
+    <string name="sleep_last">Latest record</string>
+    <string name="sleep_last_nothing">No records yet</string>
+    <string name="sleep_last_ok">%1$s – %2$s, awakenings: %3$d</string>
+    <string name="sleep_last_hint">Tap to open Health Connect: a wrong record can be deleted there.</string>
+    <string name="sleep_last_none">%s: could not tell when you fell asleep, nothing saved</string>
+    <string name="sleep_last_access">%s: no access to Health Connect, nothing saved</string>
+    <string name="sleep_last_error">%1$s: Health Connect did not accept the record (%2$s)</string>
+    <string name="sleep_advanced">Advanced</string>
+    <string name="sleep_advanced_ex">How automatic detection tells sleep from an evening without the phone</string>
+    <string name="sleep_rule">Sleep is the longest stretch of the night with the phone untouched. A short look at the phone after hours of quiet counts as waking up; a longer one means you were still up. Change the numbers if your nights come out wrong.</string>
+    <string name="sleep_long_use">Short look at the phone</string>
+    <string name="sleep_long_use_ex">Shorter than %s: an awakening. Longer: you were not asleep yet.</string>
+    <string name="sleep_gap">Quiet before the look</string>
+    <string name="sleep_gap_ex">The look is an awakening only if the phone lay untouched for at least %s before it</string>
+    <string name="sleep_min">Shortest sleep</string>
+    <string name="sleep_min_ex">Automatic detection saves no sleep shorter than %s</string>
+    <string name="sleep_up_early">Alarm switched off ahead of time</string>
+    <string name="sleep_up_early_ex">Less than %s before it was due: you are up, and sleep ends when you picked up the phone. Earlier than that: sleep runs to the time the alarm was due.</string>
+    <string name="sleep_privacy_title">Health data in this app</string>
+    <string name="sleep_privacy">The app writes your sleep to Health Connect: when a stretch began and ended, and when you were awake in between. It works these out from your taps on Going to bed and from the times the phone was unlocked.\n\nIt reads no other data from Health Connect. Nothing leaves the phone: the app has no access to the internet.</string>
+    <string-array name="sleep_long_use_names">
+        <item>1 min</item>
+        <item>2 min</item>
+        <item>3 min</item>
+        <item>5 min</item>
+        <item>10 min</item>
+    </string-array>
+    <string-array name="sleep_gap_names">
+        <item>2 h</item>
+        <item>3 h</item>
+        <item>4 h</item>
+        <item>5 h</item>
+    </string-array>
+    <string-array name="sleep_min_names">
+        <item>30 min</item>
+        <item>1 h</item>
+        <item>1 h 30 min</item>
+        <item>2 h</item>
+    </string-array>
+    <string-array name="sleep_up_early_names">
+        <item>1 h</item>
+        <item>2 h</item>
+        <item>3 h</item>
+        <item>4 h</item>
+    </string-array>
+
     <string-array name="hour_name_option_names">
         <item>Default</item>
         <item>Romaji</item>

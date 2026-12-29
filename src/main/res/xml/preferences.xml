@@ -16,7 +16,7 @@
   <PreferenceCategory android:title="@string/language" >
 
         <ListPreference
-            android:defaultValue=" "
+            android:defaultValue=""
             android:entries="@array/locales"
             android:entryValues="@array/locales"
             android:key="jtt_locale"
@@ -94,6 +94,120 @@
         android:dependency="jtt_quiet"
         android:key="jtt_quiet_to"
         android:title="@string/quiet_to" />
+
+  </PreferenceCategory>
+
+  <PreferenceCategory
+      android:key="jtt_alarm_category"
+      android:title="@string/alarm_category" >
+
+    <CheckBoxPreference
+        android:defaultValue="false"
+        android:key="jtt_alarm"
+        android:summary="@string/alarm_ex"
+        android:title="@string/alarm" />
+
+    <!-- shown only while the permission is missing -->
+    <Preference
+        android:dependency="jtt_alarm"
+        android:key="jtt_alarm_overlay"
+        android:persistent="false"
+        android:title="@string/alarm_overlay" />
+
+  </PreferenceCategory>
+
+  <!-- one row per alarm is put here by the settings screen -->
+  <PreferenceCategory
+      android:key="jtt_alarm_list"
+      android:title="@string/alarm_list" >
+
+    <Preference
+        android:key="jtt_alarm_add"
+        android:title="@string/alarm_add" />
+
+  </PreferenceCategory>
+
+  <PreferenceCategory android:title="@string/alarm_sound_category" >
+
+    <ListPreference
+        android:defaultValue=""
+        android:dependency="jtt_alarm"
+        android:key="jtt_alarm_sound"
+        android:title="@string/alarm_sound" />
+
+    <Preference
+        android:dependency="jtt_alarm"
+        android:key="jtt_alarm_sound_add"
+        android:summary="@string/alarm_sound_add_ex"
+        android:title="@string/alarm_sound_add" />
+
+    <Preference
+        android:dependency="jtt_alarm"
+        android:key="jtt_alarm_sound_remove"
+        android:title="@string/alarm_sound_remove" />
+
+    <ListPreference
+        android:defaultValue="60"
+        android:dependency="jtt_alarm"
+        android:entries="@array/alarm_ramp_names"
+        android:entryValues="@array/alarm_ramp_values"
+        android:key="jtt_alarm_ramp"
+        android:title="@string/alarm_ramp" />
+
+  </PreferenceCategory>
+
+  <PreferenceCategory
+      android:key="jtt_sleep_category"
+      android:title="@string/sleep_category" >
+
+    <CheckBoxPreference
+        android:defaultValue="false"
+        android:dependency="jtt_alarm"
+        android:key="jtt_sleep"
+        android:summary="@string/sleep_ex"
+        android:title="@string/sleep" />
+
+    <!-- the sleep switch: its title and summary follow its state -->
+    <Preference
+        android:dependency="jtt_sleep"
+        android:key="jtt_sleep_bed"
+        android:persistent="false"
+        android:title="@string/sleep_bed" />
+
+    <!-- shown only while the tile is not in Quick Settings -->
+    <Preference
+        android:dependency="jtt_sleep"
+        android:key="jtt_sleep_tile"
+        android:persistent="false"
+        android:title="@string/sleep_tile_add" />
+
+    <CheckBoxPreference
+        android:defaultValue="true"
+        android:dependency="jtt_sleep"
+        android:key="jtt_sleep_auto"
+        android:summary="@string/sleep_auto_ex"
+        android:title="@string/sleep_auto" />
+
+    <!-- shown only while the access is missing -->
+    <Preference
+        android:dependency="jtt_sleep"
+        android:key="jtt_sleep_access"
+        android:persistent="false"
+        android:title="@string/sleep_access" />
+
+    <Preference
+        android:dependency="jtt_sleep"
+        android:key="jtt_sleep_last"
+        android:persistent="false"
+        android:title="@string/sleep_last" />
+
+    <!-- opens SleepAdvancedFragment (xml/sleep_advanced.xml) -->
+    <Preference
+        android:dependency="jtt_sleep"
+        android:key="jtt_sleep_advanced"
+        android:persistent="false"
+        android:summary="@string/sleep_advanced_ex"
+        android:title="@string/sleep_advanced" />
 
   </PreferenceCategory>
 

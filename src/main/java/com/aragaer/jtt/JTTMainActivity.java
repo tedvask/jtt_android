@@ -16,6 +16,19 @@ import org.jetbrains.annotations.NotNull;
 
 public class JTTMainActivity extends Activity implements SharedPreferences.OnSharedPreferenceChangeListener {
 
+    /* the user is looking at this app right now */
+    static volatile boolean inFront;
+
+    @Override protected void onResume() {
+        super.onResume();
+        inFront = true;
+    }
+
+    @Override protected void onPause() {
+        inFront = false;
+        super.onPause();
+    }
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         setTheme(Settings.getAppTheme(this));

@@ -135,4 +135,132 @@
     <string name="lbl_sunset">захад</string>
     <string name="lbl_day_toki">токі дня</string>
     <string name="lbl_night_toki">токі ночы</string>
+
+    <string name="alarm_category">Будзільнік</string>
+    <string name="alarm">Будзільнік у Гадзінніку Google</string>
+    <string name="alarm_ex">Трымае ў праграме «Гадзіннік» ад Google адзін будзільнік на найбліжэйшы час са спіса ніжэй</string>
+    <string name="alarm_clock_missing">Патрэбна праграма «Гадзіннік» ад Google. На гэтым тэлефоне яе няма.</string>
+    <string name="alarm_hour">Гадзіна</string>
+    <string name="alarm_point">Момант гадзіны</string>
+    <string-array name="alarm_point_names">
+        <item>Пачатак гадзіны (мяжа)</item>
+        <item>Сярэдзіна гадзіны (звон)</item>
+    </string-array>
+    <string name="alarm_boundary_short">мяжа</string>
+    <string name="alarm_sound">Гук</string>
+    <string name="alarm_sound_default">Звычайны гук Гадзінніка Google</string>
+    <string name="alarm_sound_add">Дадаць музыку са Spotify</string>
+    <string name="alarm_sound_add_ex">Устаўце спасылку або ў Spotify націсніце «Абагуліць» і выберыце гэту праграму</string>
+    <string name="alarm_sound_remove">Прыбраць гук са спіса</string>
+    <string name="alarm_sound_link">Спасылка Spotify на плэйліст, альбом або трэк</string>
+    <string name="alarm_sound_name">Назва ў спісе</string>
+    <string name="alarm_sound_bad">Гэта не спасылка Spotify на плэй-ліст, альбом або трэк</string>
+    <string name="alarm_sound_added">Дададзена ў гукі будзільніка: %s</string>
+    <string name="alarm_sound_share">Гук будзільніка (JTT)</string>
+    <string name="alarm_ramp">Паступовае нарастанне гучнасці</string>
+    <string-array name="alarm_ramp_names">
+        <item>Выключана</item>
+        <item>За 30 секунд</item>
+        <item>За 60 секунд</item>
+        <item>За 2 хвіліны</item>
+    </string-array>
+    <string name="alarm_next_set">Наступны: %s. Ужо стаіць у Гадзінніку Google.</string>
+    <string name="alarm_next_waiting">Наступны: %s. З\'явіцца ў Гадзінніку Google за 20 гадзін да званка.</string>
+    <string name="alarm_next_failed">Наступны: %s. Гадзіннік Google не прыняў яго, пакуль праграма была закрыта. Дазвольце «Паверх іншых праграм» ніжэй або адзін раз адкрыйце праграму.</string>
+    <string name="alarm_overlay">Паверх іншых праграм</string>
+    <string name="alarm_overlay_needed">Не дазволена: націсніце, каб дазволіць. Без гэтага Android не дае закрытай праграме паставіць будзільнік. Паверх экрана праграма нічога не малюе.</string>
+    <string name="alarm_failed_title">Будзільнік не пастаўлены</string>
+    <string name="alarm_failed_text">Гадзіннік Google не прыняў будзільнік, пакуль праграма была закрыта. Націсніце, каб адкрыць яе: будзільнік паставіцца адразу.</string>
+    <string name="alarm_event">Час будзільніка</string>
+    <string-array name="alarm_event_names">
+        <item>Гадзіна японскага гадзінніка</item>
+        <item>Астранамічны світанак (18°)</item>
+        <item>Марскі світанак (12°)</item>
+        <item>Світанак па Эда (7°22′)</item>
+        <item>Грамадзянскі світанак (6°)</item>
+        <item>Усход сонца</item>
+    </string-array>
+    <string name="alarm_next_none">Будзільніка няма: у найбліжэйшыя дні сонца не апускаецца так глыбока пад гарызонт.</string>
+    <string name="alarm_list">Калі будзіць</string>
+    <string name="alarm_add">Дадаць будзільнік</string>
+    <string name="alarm_edit">Будзільнік</string>
+    <string name="alarm_delete">Выдаліць</string>
+    <string name="alarm_days">Дні тыдня</string>
+    <string name="alarm_every_day">кожны дзень</string>
+    <string name="alarm_days_needed">Выберыце хаця б адзін дзень</string>
+    <string name="alarm_row_next">найбліжэйшы: %s</string>
+    <string name="alarm_row_none">у найбліжэйшыя дні не надыдзе</string>
+    <string name="alarm_list_empty">Спіс пусты: дадайце будзільнік ніжэй</string>
+    <string name="alarm_sound_category">Гук будзільніка</string>
+    <string name="sleep_category">Сон</string>
+    <string name="sleep">Запісваць сон</string>
+    <string name="sleep_ex">Захоўвае сон у Health Connect; адтуль яго бяруць Google Fit і іншыя праграмы</string>
+    <string name="sleep_bed">Кладуся</string>
+    <string name="sleep_up">Устаю</string>
+    <string name="sleep_bed_ex">Націсніце, калі кладзяцеся, і яшчэ раз, калі ўстаяце. Калі празвініць будзільнік, сон скончыцца сам. Тое ж робіць плітка «Сон».</string>
+    <string name="sleep_tile">Сон</string>
+    <string name="sleep_shortcut">Сон: легчы або ўстаць</string>
+    <string name="sleep_since">з %s</string>
+    <string name="sleep_on_title">Сон запісваецца з %s</string>
+    <string name="sleep_discard">Не запісваць</string>
+    <string name="sleep_saved">Сон запісаны: %1$s – %2$s</string>
+    <string name="sleep_short">Карацей за 5 хвілін: не запісана</string>
+    <string name="sleep_discarded">Сон не запісаны</string>
+    <string name="sleep_no_access">Няма доступу да Health Connect: сон не запісаны</string>
+    <string name="sleep_refused">Health Connect не прыняў запіс: сон не запісаны</string>
+    <string name="sleep_off">Запіс сну выключаны. Уключыце яго ў наладах праграмы.</string>
+    <string name="sleep_tile_add">Плітка ў шторцы</string>
+    <string name="sleep_tile_add_ex">Націсніце, каб дадаць плітку «Сон» побач з Wi‑Fi і авіярэжымам</string>
+    <string name="sleep_tile_add_manual">Адкрыйце шторку, націсніце на аловак і перацягніце плітку «Сон» уверх</string>
+    <string name="sleep_tile_added">Плітка «Сон» ужо дададзена</string>
+    <string name="sleep_auto">Вызначаць начны сон аўтаматычна</string>
+    <string name="sleep_auto_ex">Для начэй, калі вы не націскалі «Кладуся»: сон лічыцца з моманту, калі вы адклалі тэлефон на ноч, да ранішняга будзільніка</string>
+    <string name="sleep_access">Доступ да Health Connect</string>
+    <string name="sleep_access_needed">Не дазволены: націсніце, каб дазволіць запіс сну. Праграма толькі запісвае туды сон. Іншых даных яна не чытае і нікуды нічога не адпраўляе.</string>
+    <string name="sleep_access_old">Патрэбны Android 14 або навейшы</string>
+    <string name="sleep_last">Апошні запіс</string>
+    <string name="sleep_last_nothing">Запісаў пакуль няма</string>
+    <string name="sleep_last_ok">%1$s – %2$s, абуджэнняў: %3$d</string>
+    <string name="sleep_last_hint">Націсніце, каб адкрыць Health Connect: няправільны запіс можна выдаліць там.</string>
+    <string name="sleep_last_none">%s: не атрымалася зразумець, калі вы заснулі, нічога не запісана</string>
+    <string name="sleep_last_access">%s: няма доступу да Health Connect, нічога не запісана</string>
+    <string name="sleep_last_error">%1$s: Health Connect не прыняў запіс (%2$s)</string>
+    <string name="sleep_advanced">Пашыраныя налады</string>
+    <string name="sleep_advanced_ex">Як аўтаматыка адрознівае сон ад вечара без тэлефона</string>
+    <string name="sleep_rule">Сон — самы доўгі адрэзак ночы, калі тэлефон не чапалі. Кароткі позірк на тэлефон пасля доўгай цішыні лічыцца абуджэннем, а больш доўгі значыць, што вы яшчэ не спалі. Мяняйце лічбы, калі вашы ночы запісваюцца няправільна.</string>
+    <string name="sleep_long_use">Кароткі позірк на тэлефон</string>
+    <string name="sleep_long_use_ex">Карацей за %s — абуджэнне. Даўжэй — вы яшчэ не спалі.</string>
+    <string name="sleep_gap">Цішыня перад позіркам</string>
+    <string name="sleep_gap_ex">Позірк лічыцца абуджэннем, толькі калі да яго тэлефон не чапалі хаця б %s</string>
+    <string name="sleep_min">Самы кароткі сон</string>
+    <string name="sleep_min_ex">Аўтаматыка не запісвае сон карацей за %s</string>
+    <string name="sleep_up_early">Будзільнік выключаны загадзя</string>
+    <string name="sleep_up_early_ex">Менш чым за %s да званка — вы ўсталі, і сон канчаецца, калі вы ўзялі тэлефон. Раней — сон лічыцца да часу званка.</string>
+    <string name="sleep_privacy_title">Даныя пра здароўе ў праграме</string>
+    <string name="sleep_privacy">Праграма запісвае ў Health Connect ваш сон: калі адрэзак пачаўся і скончыўся і калі вы не спалі ўнутры яго. Гэта яна даведваецца з вашых націсканняў «Кладуся» і з таго, калі тэлефон быў разблакіраваны.\n\nІншых даных з Health Connect яна не чытае. З тэлефона нічога не сыходзіць: доступу да інтэрнэту ў праграмы няма.</string>
+    <string-array name="sleep_long_use_names">
+        <item>1 хв</item>
+        <item>2 хв</item>
+        <item>3 хв</item>
+        <item>5 хв</item>
+        <item>10 хв</item>
+    </string-array>
+    <string-array name="sleep_gap_names">
+        <item>2 гадз</item>
+        <item>3 гадз</item>
+        <item>4 гадз</item>
+        <item>5 гадз</item>
+    </string-array>
+    <string-array name="sleep_min_names">
+        <item>30 хв</item>
+        <item>1 гадз</item>
+        <item>1 гадз 30 хв</item>
+        <item>2 гадз</item>
+    </string-array>
+    <string-array name="sleep_up_early_names">
+        <item>1 гадз</item>
+        <item>2 гадз</item>
+        <item>3 гадз</item>
+        <item>4 гадз</item>
+    </string-array>
 </resources>

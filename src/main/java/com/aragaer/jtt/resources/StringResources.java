@@ -52,7 +52,9 @@ public class StringResources implements
     }
 
     private static void setLocaleToResources(final String l, final Resources r) {
-        final Locale locale = l.length() == 0
+        // blank: the language list's "system default" - older settings
+        // hold it as a single space
+        final Locale locale = l.trim().length() == 0
             ? Resources.getSystem().getConfiguration().locale
             : new Locale(l);
         final Configuration config = r.getConfiguration();

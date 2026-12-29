@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The numbers behind the automatic detection of a night's sleep. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="sleep_advanced_screen">
+
+  <Preference
+      android:persistent="false"
+      android:selectable="false"
+      android:summary="@string/sleep_rule" />
+
+  <ListPreference
+      android:defaultValue="3"
+      android:entries="@array/sleep_long_use_names"
+      android:entryValues="@array/sleep_long_use_values"
+      android:key="jtt_sleep_long_use"
+      android:summary="@string/sleep_long_use_ex"
+      android:title="@string/sleep_long_use" />
+
+  <ListPreference
+      android:defaultValue="3"
+      android:entries="@array/sleep_gap_names"
+      android:entryValues="@array/sleep_gap_values"
+      android:key="jtt_sleep_gap"
+      android:summary="@string/sleep_gap_ex"
+      android:title="@string/sleep_gap" />
+
+  <ListPreference
+      android:defaultValue="60"
+      android:entries="@array/sleep_min_names"
+      android:entryValues="@array/sleep_min_values"
+      android:key="jtt_sleep_min"
+      android:summary="@string/sleep_min_ex"
+      android:title="@string/sleep_min" />
+
+  <ListPreference
+      android:defaultValue="3"
+      android:entries="@array/sleep_up_early_names"
+      android:entryValues="@array/sleep_up_early_values"
+      android:key="jtt_sleep_up_early"
+      android:summary="@string/sleep_up_early_ex"
+      android:title="@string/sleep_up_early" />
+
+</PreferenceScreen>

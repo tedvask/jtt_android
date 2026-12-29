@@ -12,6 +12,15 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <!-- wake-up alarm: ask the system Clock app to set it, also from the background -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- sleep record, from going to bed to the alarm, into Health Connect -->
+    <uses-permission android:name="android.permission.health.WRITE_SLEEP" />
+
+    <queries>
+        <package android:name="com.google.android.deskclock" />
+    </queries>
 
     <application
         android:allowBackup="true"
@@ -30,6 +39,45 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- Android shows health permissions only for an app that has
+             a screen to explain its use of health data -->
+        <activity
+            android:name=".SleepPrivacyActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".BedtimeActivity"
+            android:label="@string/sleep_tile"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <activity
+            android:name=".AddSoundActivity"
+            android:label="@string/alarm_sound_share"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
         </activity>
 
         <service
@@ -40,6 +88,22 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Persistent traditional Japanese clock (wadokei) status notification with temple-bell chimes" />
         </service>
+        <!-- the sleep switch in Quick Settings -->
+        <service
+            android:name=".SleepTile"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_sleep"
+            android:label="@string/sleep_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+        <receiver android:name=".SleepSwitchReceiver"
+            android:exported="false" />
         <receiver android:name=".mechanics.TickAlarmReceiver"
             android:exported="false" />
         <receiver android:name=".android.BootReceiver"

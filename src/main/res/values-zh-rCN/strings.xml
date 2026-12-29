@@ -133,4 +133,132 @@
     <string name="lbl_sunset">日落</string>
     <string name="lbl_day_toki">昼一刻</string>
     <string name="lbl_night_toki">夜一刻</string>
+
+    <string name="alarm_category">闹钟</string>
+    <string name="alarm">Google 时钟中的起床闹钟</string>
+    <string name="alarm_ex">在 Google 时钟应用中保留一个闹钟，设为下方列表中最近的时刻</string>
+    <string name="alarm_clock_missing">需要 Google 时钟应用。这部手机尚未安装。</string>
+    <string name="alarm_hour">时辰</string>
+    <string name="alarm_point">时辰中的时刻</string>
+    <string-array name="alarm_point_names">
+        <item>时辰之初（交界）</item>
+        <item>时辰正刻（钟）</item>
+    </string-array>
+    <string name="alarm_boundary_short">交界</string>
+    <string name="alarm_sound">铃声</string>
+    <string name="alarm_sound_default">Google 时钟的默认铃声</string>
+    <string name="alarm_sound_add">添加 Spotify 的音乐</string>
+    <string name="alarm_sound_add_ex">粘贴链接，或在 Spotify 中点按“分享”再选本应用</string>
+    <string name="alarm_sound_remove">从列表中移除铃声</string>
+    <string name="alarm_sound_link">指向歌单、专辑或歌曲的 Spotify 链接</string>
+    <string name="alarm_sound_name">列表中的名称</string>
+    <string name="alarm_sound_bad">这不是指向播放列表、专辑或歌曲的 Spotify 链接</string>
+    <string name="alarm_sound_added">已添加到闹钟铃声：%s</string>
+    <string name="alarm_sound_share">闹钟铃声 (JTT)</string>
+    <string name="alarm_ramp">音量渐强</string>
+    <string-array name="alarm_ramp_names">
+        <item>关闭</item>
+        <item>30 秒内</item>
+        <item>60 秒内</item>
+        <item>2 分钟内</item>
+    </string-array>
+    <string name="alarm_next_set">下一次：%s。已设置在 Google 时钟中。</string>
+    <string name="alarm_next_waiting">下一次：%s。将在响铃前 20 小时交给 Google 时钟。</string>
+    <string name="alarm_next_failed">下一次：%s。本应用关闭时，Google 时钟未接受。请允许下方的“显示在其他应用的上层”，或打开一次本应用。</string>
+    <string name="alarm_overlay">显示在其他应用的上层</string>
+    <string name="alarm_overlay_needed">未允许：点按以允许。Android 规定已关闭的应用要先有这项权限才能设置闹钟。本应用不会在屏幕上层显示任何内容。</string>
+    <string name="alarm_failed_title">起床闹钟尚未设置</string>
+    <string name="alarm_failed_text">本应用关闭时，Google 时钟未接受闹钟。点按以打开应用：闹钟会立即设置。</string>
+    <string name="alarm_event">闹钟时间</string>
+    <string-array name="alarm_event_names">
+        <item>日本古代时刻的时辰</item>
+        <item>天文晨光始（18°）</item>
+        <item>航海晨光始（12°）</item>
+        <item>江户黎明（7°22′）</item>
+        <item>民用晨光始（6°）</item>
+        <item>日出</item>
+    </string-array>
+    <string name="alarm_next_none">没有闹钟：未来几天太阳不会落到地平线下这么深。</string>
+    <string name="alarm_list">何时叫醒</string>
+    <string name="alarm_add">添加闹钟</string>
+    <string name="alarm_edit">闹钟</string>
+    <string name="alarm_delete">删除</string>
+    <string name="alarm_days">星期</string>
+    <string name="alarm_every_day">每天</string>
+    <string name="alarm_days_needed">请至少选择一天</string>
+    <string name="alarm_row_next">最近一次：%s</string>
+    <string name="alarm_row_none">未来几天不会出现</string>
+    <string name="alarm_list_empty">列表是空的：请在下方添加闹钟</string>
+    <string name="alarm_sound_category">闹钟铃声</string>
+    <string name="sleep_category">睡眠</string>
+    <string name="sleep">记录睡眠</string>
+    <string name="sleep_ex">将睡眠保存到 Health Connect，Google Fit 和其他应用可从那里读取</string>
+    <string name="sleep_bed">就寝</string>
+    <string name="sleep_up">起床</string>
+    <string name="sleep_bed_ex">躺下时点按，起床时再点按一次。闹钟响起时睡眠会自动结束。“睡眠”快捷设置开关也有同样的作用。</string>
+    <string name="sleep_tile">睡眠</string>
+    <string name="sleep_shortcut">睡眠：就寝或起床</string>
+    <string name="sleep_since">自 %s 起</string>
+    <string name="sleep_on_title">自 %s 起记录睡眠中</string>
+    <string name="sleep_discard">舍弃</string>
+    <string name="sleep_saved">睡眠已保存：%1$s – %2$s</string>
+    <string name="sleep_short">不到 5 分钟：未保存</string>
+    <string name="sleep_discarded">睡眠未保存</string>
+    <string name="sleep_no_access">没有 Health Connect 访问权限：睡眠未保存</string>
+    <string name="sleep_refused">Health Connect 未接受记录：睡眠未保存</string>
+    <string name="sleep_off">睡眠记录已关闭。请在本应用的设置中开启。</string>
+    <string name="sleep_tile_add">快捷设置开关</string>
+    <string name="sleep_tile_add_ex">点按即可将“睡眠”开关添加到 Wi‑Fi 和飞行模式旁</string>
+    <string name="sleep_tile_add_manual">打开快捷设置，点按铅笔，再将“睡眠”开关向上拖动</string>
+    <string name="sleep_tile_added">“睡眠”开关已经添加</string>
+    <string name="sleep_auto">自动判断夜间睡眠</string>
+    <string name="sleep_auto_ex">用于没有点按“就寝”的夜晚：睡眠从您晚上放下手机起算，到早晨闹钟为止</string>
+    <string name="sleep_access">Health Connect 访问权限</string>
+    <string name="sleep_access_needed">未允许：点按以允许写入睡眠数据。本应用只在那里写入睡眠，不读取其他数据，也不向任何地方发送数据。</string>
+    <string name="sleep_access_old">需要 Android 14 或更高版本</string>
+    <string name="sleep_last">最新记录</string>
+    <string name="sleep_last_nothing">暂无记录</string>
+    <string name="sleep_last_ok">%1$s – %2$s，醒来 %3$d 次</string>
+    <string name="sleep_last_hint">点按以打开 Health Connect：错误的记录可以在那里删除。</string>
+    <string name="sleep_last_none">%s：无法确定入睡时间，未保存</string>
+    <string name="sleep_last_access">%s：没有 Health Connect 访问权限，未保存</string>
+    <string name="sleep_last_error">%1$s：Health Connect 未接受记录（%2$s）</string>
+    <string name="sleep_advanced">高级设置</string>
+    <string name="sleep_advanced_ex">自动判断如何区分睡眠与没碰手机的夜晚</string>
+    <string name="sleep_rule">睡眠是夜里手机没被碰过的最长一段时间。长时间安静后短暂看一下手机算作醒来；看得较久则表示您还没睡。如果您的夜晚记录不对，请更改这些数值。</string>
+    <string name="sleep_long_use">短暂看手机</string>
+    <string name="sleep_long_use_ex">短于 %s：算作醒来。较长：表示您还没睡着。</string>
+    <string name="sleep_gap">看手机前的安静时间</string>
+    <string name="sleep_gap_ex">只有在此之前手机至少 %s 没被碰过，这次看手机才算醒来</string>
+    <string name="sleep_min">最短睡眠</string>
+    <string name="sleep_min_ex">自动判断不会保存短于 %s 的睡眠</string>
+    <string name="sleep_up_early">提前关闭闹钟</string>
+    <string name="sleep_up_early_ex">距离响铃不到 %s：表示您已起床，睡眠在您拿起手机时结束。更早关闭：睡眠算到原定响铃时间。</string>
+    <string name="sleep_privacy_title">本应用中的健康数据</string>
+    <string name="sleep_privacy">本应用将您的睡眠写入 Health Connect：一段睡眠何时开始、何时结束，以及中途何时醒着。这些是根据您点按“就寝”的时间和手机解锁的时间推算的。\n\n它不读取 Health Connect 中的其他数据。任何数据都不会离开手机：本应用没有互联网访问权限。</string>
+    <string-array name="sleep_long_use_names">
+        <item>1 分钟</item>
+        <item>2 分钟</item>
+        <item>3 分钟</item>
+        <item>5 分钟</item>
+        <item>10 分钟</item>
+    </string-array>
+    <string-array name="sleep_gap_names">
+        <item>2 小时</item>
+        <item>3 小时</item>
+        <item>4 小时</item>
+        <item>5 小时</item>
+    </string-array>
+    <string-array name="sleep_min_names">
+        <item>30 分钟</item>
+        <item>1 小时</item>
+        <item>1 小时 30 分钟</item>
+        <item>2 小时</item>
+    </string-array>
+    <string-array name="sleep_up_early_names">
+        <item>1 小时</item>
+        <item>2 小时</item>
+        <item>3 小时</item>
+        <item>4 小时</item>
+    </string-array>
 </resources>

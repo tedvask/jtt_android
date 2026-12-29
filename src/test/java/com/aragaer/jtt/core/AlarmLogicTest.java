@@ -188,10 +188,10 @@ public class AlarmLogicTest {
     /* switched off 46 minutes ahead: up already; the evening before: not that */
     @Test public void switchedOffAhead() {
         final long ours = 1798350360000L, min = 60 * 1000L;
-        assertTrue(AlarmLogic.upEarly(ours - 46 * min, ours));
-        assertTrue(AlarmLogic.upEarly(ours - 3 * 60 * min, ours));
-        assertFalse(AlarmLogic.upEarly(ours - 3 * 60 * min - 1, ours));
-        assertFalse(AlarmLogic.upEarly(ours - 9 * 60 * min, ours));
-        assertFalse(AlarmLogic.upEarly(ours - 30 * 1000L, ours)); // it is ringing
+        assertTrue(AlarmLogic.upEarly(ours - 46 * min, ours, AlarmLogic.UP_EARLY_MS));
+        assertTrue(AlarmLogic.upEarly(ours - 3 * 60 * min, ours, AlarmLogic.UP_EARLY_MS));
+        assertFalse(AlarmLogic.upEarly(ours - 3 * 60 * min - 1, ours, AlarmLogic.UP_EARLY_MS));
+        assertFalse(AlarmLogic.upEarly(ours - 9 * 60 * min, ours, AlarmLogic.UP_EARLY_MS));
+        assertFalse(AlarmLogic.upEarly(ours - 30 * 1000L, ours, AlarmLogic.UP_EARLY_MS)); // it is ringing
     }
 }

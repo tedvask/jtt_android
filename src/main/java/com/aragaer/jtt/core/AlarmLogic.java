@@ -143,8 +143,8 @@ public class AlarmLogic {
      * kind - the user may have decided to sleep longer. */
     public static final long UP_EARLY_MS = 3 * 60 * MINUTE_MS;
 
-    public static boolean upEarly(long now, long sentAt) {
-        return now < sentAt - MINUTE_MS && now >= sentAt - UP_EARLY_MS;
+    public static boolean upEarly(long now, long sentAt, long upEarlyMs) {
+        return now < sentAt - MINUTE_MS && now >= sentAt - upEarlyMs;
     }
 
     /* target is already rounded to the minute */

@@ -144,9 +144,30 @@
         <item>civil</item>
         <item>sunrise</item>
     </string-array>
-    <string-array name="sleep_start_values">
-        <item>0</item>
+    <string-array name="sleep_long_use_values">
         <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>5</item>
+        <item>10</item>
+    </string-array>
+    <string-array name="sleep_gap_values">
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string-array name="sleep_min_values">
+        <item>30</item>
+        <item>60</item>
+        <item>90</item>
+        <item>120</item>
+    </string-array>
+    <string-array name="sleep_up_early_values">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
     </string-array>
     <string-array name="alarm_hour_values">
         <item>3</item>

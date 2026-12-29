@@ -4,8 +4,8 @@
         android:shortcutId="bedtime"
         android:enabled="true"
         android:icon="@drawable/ic_launcher"
-        android:shortcutShortLabel="@string/sleep_bed"
-        android:shortcutLongLabel="@string/sleep_bed">
+        android:shortcutShortLabel="@string/sleep_tile"
+        android:shortcutLongLabel="@string/sleep_shortcut">
         <intent
             android:action="android.intent.action.VIEW"
             android:targetPackage="com.aragaer.jtt"

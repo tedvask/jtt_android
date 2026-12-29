@@ -32,7 +32,7 @@ public class SleepLogicTest {
     private static final Span EVENING = use(22, 0, 23, 30);
 
     private static Night byLock(Span... uses) {
-        return SleepLogic.night(SleepLogic.BY_LOCK, 0, Arrays.asList(uses), ALARM, 0);
+        return SleepLogic.night(Arrays.asList(uses), ALARM, 0, SleepLogic.DEFAULT);
     }
 
     @Test public void plainNight() {
@@ -121,27 +121,87 @@ public class SleepLogicTest {
             uses.add(use(h, 0, h, 20));
             uses.add(use(h, 30, h, 50));
         }
-        assertNull(SleepLogic.night(SleepLogic.BY_LOCK, 0, uses, ALARM, 0));
+        assertNull(SleepLogic.night(uses, ALARM, 0, SleepLogic.DEFAULT));
         assertNull(byLock());
     }
 
-    @Test public void pressWins() {
-        final Night n = SleepLogic.night(SleepLogic.BY_LOCK, t(23, 0),
-                Arrays.asList(EVENING, use(27, 0, 27, 2)), ALARM, 0);
-        assertEquals(t(23, 0), n.start);
-        assertEquals(2, n.awake.size());
-        // still reading after the press: awake from the press to the lock
-        assertEquals(t(23, 0), n.awake.get(0).from);
-        assertEquals(t(23, 30), n.awake.get(0).to);
+    private static Night byAlarm(long on, Span... uses) {
+        return SleepLogic.session(on, ALARM, true, Arrays.asList(uses));
     }
 
-    @Test public void buttonModeNeedsAPress() {
-        assertNull(SleepLogic.night(SleepLogic.BY_BUTTON, 0, Arrays.asList(EVENING), ALARM, 0));
-        // yesterday's press does not count
-        assertNull(SleepLogic.night(SleepLogic.BY_BUTTON, ALARM - 30 * 60 * MIN,
-                    Arrays.asList(EVENING), ALARM, 0));
-        assertNotNull(SleepLogic.night(SleepLogic.BY_BUTTON, t(23, 40),
-                    Arrays.asList(EVENING), ALARM, 0));
+    /* the switch turned on while still reading: sleep begins when the
+     * phone is put down, a look at night is time awake */
+    @Test public void switchOnThenAlarm() {
+        final Night n = byAlarm(t(23, 0), EVENING, use(27, 0, 27, 2));
+        assertEquals(t(23, 30), n.start);
+        assertEquals(ALARM, n.end);
+        assertEquals(1, n.awake.size());
+        assertEquals(t(27, 0), n.awake.get(0).from);
+    }
+
+    /* turned on from the lock screen, the phone not in use */
+    @Test public void switchOnWithThePhoneLocked() {
+        final Night n = byAlarm(t(23, 40), EVENING);
+        assertEquals(t(23, 40), n.start);
+        assertTrue(n.awake.isEmpty());
+    }
+
+    /* long reading in the middle of the night stays inside the night */
+    @Test public void longReadingAtNightIsTimeAwake() {
+        final Night n = byAlarm(t(23, 40), use(27, 0, 27, 25));
+        assertEquals(t(23, 40), n.start);
+        assertEquals(ALARM, n.end);
+        assertEquals(25 * MIN, n.awake.get(0).length());
+    }
+
+    /* a nap: on at 14:00, the phone picked up at 14:40 and the switch
+     * turned off ten minutes later - sleep ended at 14:40 */
+    @Test public void napEndsWhenThePhoneIsPickedUp() {
+        final Night n = SleepLogic.session(t(14, 0), t(14, 50), false,
+                Arrays.asList(use(13, 50, 14, 1), new Span(t(14, 40), t(14, 55))));
+        assertEquals(t(14, 1), n.start);
+        assertEquals(t(14, 40), n.end);
+        assertTrue(n.awake.isEmpty());
+    }
+
+    /* switched off from the lock screen: sleep ended at that moment */
+    @Test public void napSwitchedOffWithThePhoneLocked() {
+        final Night n = SleepLogic.session(t(14, 0), t(14, 45), false,
+                Arrays.asList(use(14, 20, 14, 21)));
+        assertEquals(t(14, 0), n.start);
+        assertEquals(t(14, 45), n.end);
+        assertEquals(1, n.awake.size());
+    }
+
+    /* an alarm that rings with the phone in hand: awake up to the alarm */
+    @Test public void sessionWithThePhoneInHandAtTheAlarm() {
+        final Night n = byAlarm(t(23, 40), new Span(t(31, 20), ALARM + 5 * MIN));
+        assertEquals(ALARM, n.end);
+        assertEquals(ALARM, n.awake.get(0).to);
+    }
+
+    /* on and off by mistake, or on and never put down: no record */
+    @Test public void switchByMistake() {
+        assertNull(SleepLogic.session(t(14, 0), t(14, 3), false, new ArrayList<Span>()));
+        assertNull(SleepLogic.session(t(14, 0), t(15, 0), false,
+                    Arrays.asList(use(13, 50, 15, 10))));
+        assertNotNull(SleepLogic.session(t(14, 0), t(14, 6), false, new ArrayList<Span>()));
+    }
+
+    /* the numbers of the advanced settings change the verdict */
+    @Test public void rulesAreTheUsers() {
+        final List<Span> uses = Arrays.asList(use(18, 0, 19, 0), use(22, 15, 22, 17));
+        // by default a two-minute look after three quiet hours is an awakening
+        assertEquals(t(19, 0), SleepLogic.night(uses, ALARM, 0, SleepLogic.DEFAULT).start);
+        // "a look is shorter than 1 minute": two minutes are the evening
+        assertEquals(t(22, 17), SleepLogic.night(uses, ALARM, 0,
+                    new SleepLogic.Rules(MIN, 180 * MIN, 60 * MIN)).start);
+        // "after at least 4 hours of quiet": three hours are not enough
+        assertEquals(t(22, 17), SleepLogic.night(uses, ALARM, 0,
+                    new SleepLogic.Rules(3 * MIN, 240 * MIN, 60 * MIN)).start);
+        // "no sleep shorter than 10 hours": nothing to record
+        assertNull(SleepLogic.night(uses, ALARM, 0,
+                    new SleepLogic.Rules(3 * MIN, 180 * MIN, 600 * MIN)));
     }
 
     /* two alarms the same morning: the second adds only the sleep
@@ -149,13 +209,11 @@ public class SleepLogicTest {
     @Test public void secondAlarmOfTheMorning() {
         final long first = t(30, 26), second = t(31, 57);
         final List<Span> uses = Arrays.asList(EVENING, new Span(first, first + MIN));
-        final Night one = SleepLogic.night(SleepLogic.BY_LOCK, 0, uses, first, 0);
+        final Night one = SleepLogic.night(uses, first, 0, SleepLogic.DEFAULT);
         assertEquals(t(23, 30), one.start);
-        final Night two = SleepLogic.night(SleepLogic.BY_LOCK, 0, uses, second, first);
+        final Night two = SleepLogic.night(uses, second, first, SleepLogic.DEFAULT);
         assertEquals(first + MIN, two.start);
         assertEquals(second, two.end);
-        // an evening press belongs to the night already recorded
-        assertNull(SleepLogic.night(SleepLogic.BY_BUTTON, t(23, 0), uses, second, first));
     }
 
     @Test public void stagesCoverTheNight() {

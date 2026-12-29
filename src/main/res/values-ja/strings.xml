@@ -134,8 +134,9 @@
     <string name="widget_till">〜%s</string>
 
     <string name="alarm_category">目覚まし</string>
-    <string name="alarm">Clockにアラームを設定する</string>
-    <string name="alarm_ex">時計アプリ（Clock）のアラームを、下のリストで一番近い時刻に自動で設定します</string>
+    <string name="alarm">Google 時計の目覚ましアラーム</string>
+    <string name="alarm_ex">Google の時計アプリにアラームを1つ置き、下のリストで次に来る時刻に合わせます</string>
+    <string name="alarm_clock_missing">Google の時計アプリが必要です。このスマートフォンには入っていません。</string>
     <string name="alarm_hour">刻</string>
     <string name="alarm_point">刻のどの時点か</string>
     <string-array name="alarm_point_names">
@@ -144,13 +145,13 @@
     </string-array>
     <string name="alarm_boundary_short">境目</string>
     <string name="alarm_sound">音</string>
-    <string name="alarm_sound_default">Clockの標準の音</string>
-    <string name="alarm_sound_add">Spotifyから音を追加</string>
-    <string name="alarm_sound_add_ex">ここにリンクを貼るか、Spotifyで「共有」からこのアプリを選びます</string>
+    <string name="alarm_sound_default">Google 時計の標準の音</string>
+    <string name="alarm_sound_add">Spotify の音楽を追加</string>
+    <string name="alarm_sound_add_ex">リンクを貼るか、Spotifyで「共有」をタップしてこのアプリを選びます</string>
     <string name="alarm_sound_remove">リストから音を削除</string>
     <string name="alarm_sound_link">プレイリスト、アルバム、曲のSpotifyリンク</string>
     <string name="alarm_sound_name">リストでの名前</string>
-    <string name="alarm_sound_bad">プレイリスト、アルバム、曲のSpotifyリンクが見つかりません</string>
+    <string name="alarm_sound_bad">プレイリスト、アルバム、曲の Spotify リンクではありません</string>
     <string name="alarm_sound_added">アラーム音に追加しました: %s</string>
     <string name="alarm_sound_share">アラーム音 (JTT)</string>
     <string name="alarm_ramp">音量を徐々に上げる</string>
@@ -160,14 +161,13 @@
         <item>60秒かけて</item>
         <item>2分かけて</item>
     </string-array>
-    <string name="alarm_next_set">次回: %s。Clockに設定済み。</string>
-    <string name="alarm_next_waiting">次回: %s。鳴る20時間前を切るとClockに現れます。</string>
-    <string name="alarm_next_failed">次回: %s。Clockが受け付けませんでした。下の権限を許可するか、このアプリを一度開いてください。</string>
-    <string name="alarm_overlay">バックグラウンドからClockを呼び出す権限</string>
-    <string name="alarm_overlay_granted">許可済み</string>
-    <string name="alarm_overlay_needed">必要: タップして「他のアプリの上に重ねて表示」を許可してください</string>
-    <string name="alarm_failed_title">アラームがClockに設定されていません</string>
-    <string name="alarm_failed_text">Clockがバックグラウンドからの明日のアラームを受け付けませんでした。タップして時計を開くと、すぐに設定されます。</string>
+    <string name="alarm_next_set">次回: %s。Google 時計に設定済みです。</string>
+    <string name="alarm_next_waiting">次回: %s。鳴る20時間前に Google 時計へ渡されます。</string>
+    <string name="alarm_next_failed">次回: %s。このアプリを閉じている間、Google 時計が受け付けませんでした。下の「他のアプリの上に重ねて表示」を許可するか、このアプリを一度開いてください。</string>
+    <string name="alarm_overlay">他のアプリの上に重ねて表示</string>
+    <string name="alarm_overlay_needed">未許可: タップして許可してください。閉じているアプリがアラームを設定するには、Android がこの許可を求めます。このアプリが画面の上に何かを描くことはありません。</string>
+    <string name="alarm_failed_title">目覚ましアラームが設定されていません</string>
+    <string name="alarm_failed_text">このアプリを閉じている間、Google 時計がアラームを受け付けませんでした。タップしてアプリを開くと、すぐに設定されます。</string>
     <string name="alarm_event">アラームの時刻</string>
     <string-array name="alarm_event_names">
         <item>和時計の刻</item>
@@ -177,7 +177,7 @@
         <item>市民薄明の始まり（6°）</item>
         <item>日の出</item>
     </string-array>
-    <string name="alarm_next_none">今後数日、その時刻はありません（太陽がそこまで沈みません）。アラームは設定されません。</string>
+    <string name="alarm_next_none">アラームなし: この先数日、太陽は地平線の下そこまで沈みません。</string>
     <string name="alarm_list">起こす時刻</string>
     <string name="alarm_add">アラームを追加</string>
     <string name="alarm_edit">アラーム</string>
@@ -186,30 +186,78 @@
     <string name="alarm_every_day">毎日</string>
     <string name="alarm_days_needed">少なくとも1日を選んでください</string>
     <string name="alarm_row_next">次回: %s</string>
-    <string name="alarm_row_none">今後数日、その時刻はありません</string>
-    <string name="alarm_list_empty">アラームがありません。下で1つ以上追加してください</string>
+    <string name="alarm_row_none">この先数日は来ません</string>
+    <string name="alarm_list_empty">リストが空です。下でアラームを追加してください</string>
     <string name="alarm_sound_category">アラーム音</string>
     <string name="sleep_category">睡眠</string>
     <string name="sleep">睡眠を記録する</string>
-    <string name="sleep_ex">就寝からアラームまでをHealth Connectに記録します。Google Fitはそこから読み取ります</string>
-    <string name="sleep_start">睡眠の開始</string>
-    <string-array name="sleep_start_names">
-        <item>「就寝」ボタンのみ</item>
-        <item>画面ロックから</item>
-    </string-array>
+    <string name="sleep_ex">睡眠を Health Connect に保存します。Google Fit などのアプリがそこから読み取ります</string>
     <string name="sleep_bed">就寝</string>
-    <string name="sleep_bed_ex">寝る前にタップします。アプリアイコンの長押しメニューにも同じ操作があります。</string>
-    <string name="sleep_bed_at">%sに記録しました。もう一度タップすると記録し直します。</string>
-    <string name="sleep_bed_marked">記録しました: %sに就寝</string>
-    <string name="sleep_off">睡眠の記録は時計の設定でオフになっています</string>
+    <string name="sleep_up">起床</string>
+    <string name="sleep_bed_ex">横になるときにタップし、起きるときにもう一度タップします。アラームが鳴ると睡眠は自動で終わります。「睡眠」タイルでも同じ操作ができます。</string>
+    <string name="sleep_tile">睡眠</string>
+    <string name="sleep_shortcut">睡眠: 就寝・起床</string>
+    <string name="sleep_since">%sから</string>
+    <string name="sleep_on_title">%sから睡眠を記録中</string>
+    <string name="sleep_discard">破棄</string>
+    <string name="sleep_saved">睡眠を保存しました: %1$s – %2$s</string>
+    <string name="sleep_short">5分未満のため保存しません</string>
+    <string name="sleep_discarded">睡眠は保存していません</string>
+    <string name="sleep_no_access">Health Connect にアクセスできないため、睡眠を保存していません</string>
+    <string name="sleep_refused">Health Connect が記録を受け付けなかったため、睡眠を保存していません</string>
+    <string name="sleep_off">睡眠の記録はオフです。このアプリの設定でオンにしてください。</string>
+    <string name="sleep_tile_add">クイック設定のタイル</string>
+    <string name="sleep_tile_add_ex">タップすると、Wi‑Fi や機内モードの並びに「睡眠」タイルを追加します</string>
+    <string name="sleep_tile_add_manual">クイック設定を開き、鉛筆をタップして「睡眠」タイルを上へドラッグします</string>
+    <string name="sleep_tile_added">「睡眠」タイルは追加済みです</string>
+    <string name="sleep_auto">夜の睡眠を自動で判定する</string>
+    <string name="sleep_auto_ex">「就寝」をタップしなかった夜のための設定です。夜にスマートフォンを置いた時から朝のアラームまでを睡眠とします</string>
     <string name="sleep_access">Health Connectへのアクセス</string>
-    <string name="sleep_access_granted">許可済み</string>
-    <string name="sleep_access_needed">必要: タップして睡眠の書き込みを許可してください</string>
+    <string name="sleep_access_needed">未許可: タップして睡眠の書き込みを許可してください。このアプリは睡眠を書き込むだけです。ほかのデータは読まず、どこにも送信しません。</string>
     <string name="sleep_access_old">Android 14以降が必要です</string>
-    <string name="sleep_last">直近の夜</string>
+    <string name="sleep_last">最新の記録</string>
     <string name="sleep_last_nothing">まだ記録がありません</string>
-    <string name="sleep_last_ok">%1$s – %2$s、中途覚醒: %3$d回。記録しました。</string>
-    <string name="sleep_last_none">%sのアラーム: 睡眠の開始がわからず、記録していません</string>
-    <string name="sleep_last_access">%sのアラーム: Health Connectにアクセスできず、記録していません</string>
-    <string name="sleep_last_error">%1$sのアラーム: Health Connectが記録を受け付けませんでした（%2$s）</string>
+    <string name="sleep_last_ok">%1$s – %2$s、中途覚醒: %3$d回</string>
+    <string name="sleep_last_hint">タップすると Health Connect が開きます。間違った記録はそこで削除できます。</string>
+    <string name="sleep_last_none">%s: 寝入った時刻がわからず、保存していません</string>
+    <string name="sleep_last_access">%s: Health Connect にアクセスできず、保存していません</string>
+    <string name="sleep_last_error">%1$s: Health Connect が記録を受け付けませんでした（%2$s）</string>
+    <string name="sleep_advanced">詳細設定</string>
+    <string name="sleep_advanced_ex">スマートフォンに触れなかった夕方と睡眠を、自動判定がどう見分けるか</string>
+    <string name="sleep_rule">睡眠とは、夜のうちスマートフォンに触れなかった最も長い時間です。長い静けさのあとの短い確認は目覚めと数え、長い使用はまだ起きていたものと見なします。夜の記録がずれるときは、数値を変えてください。</string>
+    <string name="sleep_long_use">スマートフォンの短い確認</string>
+    <string name="sleep_long_use_ex">%sより短ければ目覚め。長ければ、まだ眠っていなかったと見なします。</string>
+    <string name="sleep_gap">確認の前の静けさ</string>
+    <string name="sleep_gap_ex">確認を目覚めと数えるのは、その前に少なくとも%sスマートフォンに触れていなかった場合だけです</string>
+    <string name="sleep_min">最短の睡眠</string>
+    <string name="sleep_min_ex">自動判定は%sより短い睡眠を保存しません</string>
+    <string name="sleep_up_early">アラームを前もってオフにした場合</string>
+    <string name="sleep_up_early_ex">鳴る時刻まで%sを切っていれば起床と見なし、スマートフォンを手に取った時に睡眠が終わります。それより前なら、鳴るはずだった時刻までを睡眠とします。</string>
+    <string name="sleep_privacy_title">このアプリの健康データ</string>
+    <string name="sleep_privacy">このアプリは睡眠を Health Connect に書き込みます。眠りの始まりと終わり、その間に起きていた時間です。これらは「就寝」のタップと、スマートフォンのロックが解除されていた時刻から求めます。\n\nHealth Connect のほかのデータは読みません。スマートフォンの外には何も出ません。このアプリにはインターネットへのアクセス権がありません。</string>
+    <string-array name="sleep_long_use_names">
+        <item>1分</item>
+        <item>2分</item>
+        <item>3分</item>
+        <item>5分</item>
+        <item>10分</item>
+    </string-array>
+    <string-array name="sleep_gap_names">
+        <item>2時間</item>
+        <item>3時間</item>
+        <item>4時間</item>
+        <item>5時間</item>
+    </string-array>
+    <string-array name="sleep_min_names">
+        <item>30分</item>
+        <item>1時間</item>
+        <item>1時間30分</item>
+        <item>2時間</item>
+    </string-array>
+    <string-array name="sleep_up_early_names">
+        <item>1時間</item>
+        <item>2時間</item>
+        <item>3時間</item>
+        <item>4時間</item>
+    </string-array>
 </resources>

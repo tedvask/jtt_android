@@ -7,13 +7,13 @@ import java.text.SimpleDateFormat;
 import java.util.*;
 
 import com.aragaer.jtt.android.fragments.LocationFragment;
+import com.aragaer.jtt.android.fragments.SleepAdvancedFragment;
 import com.aragaer.jtt.astronomy.AstronomyModule;
 import com.aragaer.jtt.astronomy.MorningSun;
 import com.aragaer.jtt.core.AlarmLogic;
 import com.aragaer.jtt.core.AlarmSounds;
 import com.aragaer.jtt.core.Hour;
 import com.aragaer.jtt.core.IntervalProvider;
-import com.aragaer.jtt.core.SleepLogic;
 import com.aragaer.jtt.mechanics.MechanicsModule;
 import com.aragaer.jtt.resources.RuntimeResources;
 import com.aragaer.jtt.resources.StringResources;
@@ -53,8 +53,7 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
             Settings.PREF_EMOJI_WIDGET, Settings.PREF_BOUNDARY,
             Settings.PREF_CHIME_WHEN, Settings.PREF_CHIME_OUTPUT,
             Settings.PREF_QUIET_FROM, Settings.PREF_QUIET_TO,
-            Settings.PREF_ALARM_SOUND, Settings.PREF_ALARM_RAMP,
-            Settings.PREF_SLEEP_START};
+            Settings.PREF_ALARM_SOUND, Settings.PREF_ALARM_RAMP};
 
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         if (preference instanceof ListPreference) {
@@ -69,6 +68,7 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
     @Override public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         StringResources.setLocaleToContext(getActivity());
+        Settings.carryOver(PreferenceManager.getDefaultSharedPreferences(getActivity()));
         addPreferencesFromResource(R.xml.preferences);
         ListPreference pref_locale = (ListPreference) findPreference(Settings.PREF_LOCALE);
 
@@ -81,6 +81,16 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
             lnames[i] = name.substring(0, 1).toUpperCase(l) + name.substring(1);
         }
         pref_locale.setEntries(lnames);
+
+        // Rows that ask for something - a permission, adding the tile -
+        // are on the screen only while there is something to ask for.
+        alarmGroup = (PreferenceGroup) findPreference("jtt_alarm_category");
+        sleepGroup = (PreferenceGroup) findPreference("jtt_sleep_category");
+        keepOrder(alarmGroup);
+        keepOrder(sleepGroup);
+        overlayRow = findPreference(Settings.PREF_ALARM_OVERLAY);
+        accessRow = findPreference(Settings.PREF_SLEEP_ACCESS);
+        tileRow = findPreference(Settings.PREF_SLEEP_TILE);
 
         alarmAdd = findPreference(Settings.PREF_ALARM_ADD);
         alarmList = (PreferenceCategory) findPreference(Settings.PREF_ALARM_LIST);
@@ -166,6 +176,23 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
                 !sounds.isEmpty() && pref.getBoolean(Settings.PREF_ALARM, false));
     }
 
+    private PreferenceGroup alarmGroup, sleepGroup;
+    private Preference overlayRow, accessRow, tileRow;
+
+    /* so that a row taken out comes back to its own place */
+    private static void keepOrder(PreferenceGroup group) {
+        for (int i = 0; i < group.getPreferenceCount(); i++)
+            group.getPreference(i).setOrder(i);
+    }
+
+    private static void showRow(PreferenceGroup group, Preference row, boolean show) {
+        final boolean there = group.findPreference(row.getKey()) != null;
+        if (show && !there)
+            group.addPreference(row);
+        else if (!show && there)
+            group.removePreference(row);
+    }
+
     private IntervalProvider intervalProvider;
     private Preference alarmAdd;
     private PreferenceCategory alarmList;
@@ -183,7 +210,12 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
     private void showAlarmState() {
         final SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(getActivity());
         final Preference alarm = findPreference(Settings.PREF_ALARM);
-        if (!pref.getBoolean(Settings.PREF_ALARM, false)) {
+        final boolean on = pref.getBoolean(Settings.PREF_ALARM, false);
+        final boolean clock = ClockAlarm.hasClock(getActivity());
+        alarm.setEnabled(clock || on); // without Google's Clock it can only be switched off
+        if (!clock) {
+            alarm.setSummary(R.string.alarm_clock_missing);
+        } else if (!on) {
             alarm.setSummary(R.string.alarm_ex);
         } else if (ClockAlarm.specs(pref).isEmpty()) {
             alarm.setSummary(R.string.alarm_list_empty);
@@ -203,8 +235,8 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
         }
         final boolean granted = Build.VERSION.SDK_INT < 23
             || android.provider.Settings.canDrawOverlays(getActivity());
-        findPreference(Settings.PREF_ALARM_OVERLAY).setSummary(granted
-                ? R.string.alarm_overlay_granted : R.string.alarm_overlay_needed);
+        overlayRow.setSummary(R.string.alarm_overlay_needed);
+        showRow(alarmGroup, overlayRow, !granted);
     }
 
     /* one row per alarm of the list, then the row that adds one */
@@ -409,18 +441,22 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
             .format(new Date(timestamp));
     }
 
-    /* the going-to-bed mark, the access, and how the latest night went */
+    /* the sleep switch, the tile, the access, and how the latest record went */
     private void showSleepState() {
         final SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(getActivity());
-        final long bedAt = pref.getLong(SleepTracker.BED_AT, 0);
-        findPreference(Settings.PREF_SLEEP_BED).setSummary(
-                System.currentTimeMillis() - bedAt < SleepLogic.WINDOW_MS
-                ? getString(R.string.sleep_bed_at, time(bedAt))
+        final long on = SleepSwitch.since(pref);
+        final Preference bed = findPreference(Settings.PREF_SLEEP_BED);
+        bed.setTitle(on != 0 ? R.string.sleep_up : R.string.sleep_bed);
+        bed.setSummary(on != 0 ? getString(R.string.sleep_on_title, time(on))
                 : getString(R.string.sleep_bed_ex));
-        findPreference(Settings.PREF_SLEEP_ACCESS).setSummary(
-                Build.VERSION.SDK_INT < 34 ? R.string.sleep_access_old
-                : SleepWriter.hasAccess(getActivity())
-                    ? R.string.sleep_access_granted : R.string.sleep_access_needed);
+        tileRow.setSummary(Build.VERSION.SDK_INT >= 33
+                ? R.string.sleep_tile_add_ex : R.string.sleep_tile_add_manual);
+        showRow(sleepGroup, tileRow, Build.VERSION.SDK_INT >= 24
+                && !pref.getBoolean(SleepSwitch.TILE_ADDED, false));
+        accessRow.setSummary(Build.VERSION.SDK_INT < 34
+                ? R.string.sleep_access_old : R.string.sleep_access_needed);
+        showRow(sleepGroup, accessRow,
+                Build.VERSION.SDK_INT < 34 || !SleepWriter.hasAccess(getActivity()));
         final String result = pref.getString(SleepTracker.RESULT, "");
         final String[] r = result.split("\\|", 4);
         String text = getString(R.string.sleep_last_nothing);
@@ -438,7 +474,47 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
         } catch (NumberFormatException e) {
             // a damaged note: show it as no record
         }
+        if (Build.VERSION.SDK_INT >= 34)
+            text += "\n" + getString(R.string.sleep_last_hint);
         findPreference(Settings.PREF_SLEEP_LAST).setSummary(text);
+    }
+
+    /* Android's own dialog that offers to put the tile into Quick Settings */
+    @android.annotation.TargetApi(33)
+    private void addTile() {
+        final Activity a = getActivity();
+        final android.app.StatusBarManager bar = a.getSystemService(android.app.StatusBarManager.class);
+        if (bar == null)
+            return;
+        bar.requestAddTileService(new android.content.ComponentName(a, SleepTile.class),
+                getString(R.string.sleep_tile),
+                android.graphics.drawable.Icon.createWithResource(a, R.drawable.ic_tile_sleep),
+                a.getMainExecutor(), new java.util.function.Consumer<Integer>() {
+                    @Override public void accept(Integer result) {
+                        final boolean was = result == android.app.StatusBarManager
+                            .TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED;
+                        if (!was && result != android.app.StatusBarManager
+                                .TILE_ADD_REQUEST_RESULT_TILE_ADDED)
+                            return; // declined
+                        // the row goes away: the note is a setting the screen follows
+                        PreferenceManager.getDefaultSharedPreferences(a).edit()
+                            .putBoolean(SleepSwitch.TILE_ADDED, true).apply();
+                        if (was)
+                            Toast.makeText(a, R.string.sleep_tile_added, Toast.LENGTH_LONG).show();
+                    }
+                });
+    }
+
+    /* Health Connect's own list of records: a wrong one is deleted there */
+    private void openHealthConnect() {
+        for (String action : new String[] {"android.health.connect.action.MANAGE_HEALTH_DATA",
+                "android.health.connect.action.HEALTH_HOME_SETTINGS"})
+            try {
+                startActivity(new Intent(action));
+                return;
+            } catch (RuntimeException e) {
+                // this phone has no such screen: try the next
+            }
     }
 
     private void removeAlarmSound() {
@@ -498,8 +574,25 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
             removeAlarmSound();
             return true;
         }
+        if (Settings.PREF_SLEEP_ADVANCED.equals(preference.getKey())) {
+            getFragmentManager().beginTransaction()
+                .replace(android.R.id.content, new SleepAdvancedFragment())
+                .addToBackStack("sleep_advanced")
+                .commit();
+            return true;
+        }
         if (Settings.PREF_SLEEP_BED.equals(preference.getKey())) {
-            startActivity(new Intent(getActivity(), BedtimeActivity.class));
+            SleepSwitch.toggle(getActivity().getApplicationContext(), false);
+            return true;
+        }
+        if (Settings.PREF_SLEEP_TILE.equals(preference.getKey())) {
+            if (Build.VERSION.SDK_INT >= 33)
+                addTile();
+            return true;
+        }
+        if (Settings.PREF_SLEEP_LAST.equals(preference.getKey())) {
+            if (Build.VERSION.SDK_INT >= 34)
+                openHealthConnect();
             return true;
         }
         if (Settings.PREF_SLEEP_ACCESS.equals(preference.getKey()) && Build.VERSION.SDK_INT >= 34) {

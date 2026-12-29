@@ -33,7 +33,34 @@ public class Settings {
     public static final String PREF_ALARM_LIST = "jtt_alarm_list";
     public static final String PREF_ALARM_ADD = "jtt_alarm_add";
     public static final String PREF_SLEEP = "jtt_sleep";
-    public static final String PREF_SLEEP_START = "jtt_sleep_start";
+    public static final String PREF_SLEEP_AUTO = "jtt_sleep_auto";
+    public static final String PREF_SLEEP_TILE = "jtt_sleep_tile";
+    /* advanced: what tells a night from an evening without the phone */
+    public static final String PREF_SLEEP_ADVANCED = "jtt_sleep_advanced";
+    public static final String PREF_SLEEP_LONG_USE = "jtt_sleep_long_use"; // minutes
+    public static final String PREF_SLEEP_GAP = "jtt_sleep_gap"; // hours
+    public static final String PREF_SLEEP_MIN = "jtt_sleep_min"; // minutes
+    public static final String PREF_SLEEP_UP_EARLY = "jtt_sleep_up_early"; // hours
+
+    /* a setting kept as the text of a number */
+    public static long number(android.content.SharedPreferences pref, String key, long fallback) {
+        try {
+            return Long.parseLong(pref.getString(key, ""));
+        } catch (NumberFormatException e) {
+            return fallback;
+        }
+    }
+
+    /* Settings of earlier versions, carried over once: "start of sleep"
+     * was a list of two, the going-to-bed mark was a bare moment. */
+    public static void carryOver(android.content.SharedPreferences pref) {
+        if (!pref.contains("jtt_sleep_start") && !pref.contains("jtt_sleep_bed_at"))
+            return;
+        final android.content.SharedPreferences.Editor edit = pref.edit();
+        if (pref.contains("jtt_sleep_start") && !pref.contains(PREF_SLEEP_AUTO))
+            edit.putBoolean(PREF_SLEEP_AUTO, !"0".equals(pref.getString("jtt_sleep_start", "1")));
+        edit.remove("jtt_sleep_start").remove("jtt_sleep_bed_at").apply();
+    }
     public static final String PREF_SLEEP_BED = "jtt_sleep_bed";
     public static final String PREF_SLEEP_ACCESS = "jtt_sleep_access";
     public static final String PREF_SLEEP_LAST = "jtt_sleep_last";

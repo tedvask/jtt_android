@@ -128,7 +128,7 @@ public class ClockAlarm extends BroadcastReceiver {
         if (!act || !pref.getBoolean(SEEN, false) || now >= sentAt - 60 * 1000L)
             return; // it is ringing, or it was never seen there
         Log.i(TAG, "Switched off in Clock by hand: the alarm of " + new Date(sentAt));
-        if (!AlarmLogic.upEarly(now, sentAt)) {
+        if (!AlarmLogic.upEarly(now, sentAt, SleepTracker.upEarlyMs(pref))) {
             // long before its time: wait for that time as if it rang
             pref.edit().remove(SEEN).remove(RING_AT).apply();
             return;
@@ -174,6 +174,8 @@ public class ClockAlarm extends BroadcastReceiver {
                 }
             sentAt = 0;
         }
+        if (!hasClock(context))
+            return;
         if (!pref.getBoolean(Settings.PREF_ALARM, false)) {
             if (sentAt != 0) {
                 dismiss(pref.getString(SENT_LABEL, ""));
@@ -300,11 +302,15 @@ public class ClockAlarm extends BroadcastReceiver {
                     ? R.string.alarm_boundary_short : R.string.bell_short);
     }
 
+    /* All of this is built on what Google's Clock does with such
+     * requests; another clock app is not asked. */
+    static boolean hasClock(Context context) {
+        return context.getPackageManager().getLaunchIntentForPackage(CLOCK_PACKAGE) != null;
+    }
+
     private Intent toClock(String action) {
-        final Intent intent = new Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        if (context.getPackageManager().getLaunchIntentForPackage(CLOCK_PACKAGE) != null)
-            intent.setPackage(CLOCK_PACKAGE);
-        return intent;
+        return new Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            .setPackage(CLOCK_PACKAGE);
     }
 
     private void set(long target, String label, String ringtone) {

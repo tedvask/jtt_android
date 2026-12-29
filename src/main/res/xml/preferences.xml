@@ -16,7 +16,7 @@
   <PreferenceCategory android:title="@string/language" >
 
         <ListPreference
-            android:defaultValue=" "
+            android:defaultValue=""
             android:entries="@array/locales"
             android:entryValues="@array/locales"
             android:key="jtt_locale"
@@ -97,13 +97,22 @@
 
   </PreferenceCategory>
 
-  <PreferenceCategory android:title="@string/alarm_category" >
+  <PreferenceCategory
+      android:key="jtt_alarm_category"
+      android:title="@string/alarm_category" >
 
     <CheckBoxPreference
         android:defaultValue="false"
         android:key="jtt_alarm"
         android:summary="@string/alarm_ex"
         android:title="@string/alarm" />
+
+    <!-- shown only while the permission is missing -->
+    <Preference
+        android:dependency="jtt_alarm"
+        android:key="jtt_alarm_overlay"
+        android:persistent="false"
+        android:title="@string/alarm_overlay" />
 
   </PreferenceCategory>
 
@@ -145,14 +154,11 @@
         android:key="jtt_alarm_ramp"
         android:title="@string/alarm_ramp" />
 
-    <Preference
-        android:dependency="jtt_alarm"
-        android:key="jtt_alarm_overlay"
-        android:title="@string/alarm_overlay" />
-
   </PreferenceCategory>
 
-  <PreferenceCategory android:title="@string/sleep_category" >
+  <PreferenceCategory
+      android:key="jtt_sleep_category"
+      android:title="@string/sleep_category" >
 
     <CheckBoxPreference
         android:defaultValue="false"
@@ -161,29 +167,47 @@
         android:summary="@string/sleep_ex"
         android:title="@string/sleep" />
 
-    <ListPreference
-        android:defaultValue="1"
-        android:dependency="jtt_sleep"
-        android:entries="@array/sleep_start_names"
-        android:entryValues="@array/sleep_start_values"
-        android:key="jtt_sleep_start"
-        android:title="@string/sleep_start" />
-
+    <!-- the sleep switch: its title and summary follow its state -->
     <Preference
         android:dependency="jtt_sleep"
         android:key="jtt_sleep_bed"
+        android:persistent="false"
         android:title="@string/sleep_bed" />
 
+    <!-- shown only while the tile is not in Quick Settings -->
+    <Preference
+        android:dependency="jtt_sleep"
+        android:key="jtt_sleep_tile"
+        android:persistent="false"
+        android:title="@string/sleep_tile_add" />
+
+    <CheckBoxPreference
+        android:defaultValue="true"
+        android:dependency="jtt_sleep"
+        android:key="jtt_sleep_auto"
+        android:summary="@string/sleep_auto_ex"
+        android:title="@string/sleep_auto" />
+
+    <!-- shown only while the access is missing -->
     <Preference
         android:dependency="jtt_sleep"
         android:key="jtt_sleep_access"
+        android:persistent="false"
         android:title="@string/sleep_access" />
 
     <Preference
         android:dependency="jtt_sleep"
         android:key="jtt_sleep_last"
-        android:selectable="false"
+        android:persistent="false"
         android:title="@string/sleep_last" />
+
+    <!-- opens SleepAdvancedFragment (xml/sleep_advanced.xml) -->
+    <Preference
+        android:dependency="jtt_sleep"
+        android:key="jtt_sleep_advanced"
+        android:persistent="false"
+        android:summary="@string/sleep_advanced_ex"
+        android:title="@string/sleep_advanced" />
 
   </PreferenceCategory>
 

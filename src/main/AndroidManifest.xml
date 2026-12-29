@@ -39,6 +39,9 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+            </intent-filter>
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
@@ -46,20 +49,20 @@
 
         <!-- Android shows health permissions only for an app that has
              a screen to explain its use of health data -->
-        <activity-alias
-            android:name=".HealthRationale"
+        <activity
+            android:name=".SleepPrivacyActivity"
             android:exported="true"
+            android:excludeFromRecents="true"
             android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
-            android:targetActivity=".JTTMainActivity">
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
                 <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
             </intent-filter>
-        </activity-alias>
-
+        </activity>
         <activity
             android:name=".BedtimeActivity"
-            android:label="@string/sleep_bed"
+            android:label="@string/sleep_tile"
             android:exported="true"
             android:excludeFromRecents="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
@@ -85,6 +88,22 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Persistent traditional Japanese clock (wadokei) status notification with temple-bell chimes" />
         </service>
+        <!-- the sleep switch in Quick Settings -->
+        <service
+            android:name=".SleepTile"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_sleep"
+            android:label="@string/sleep_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+        <receiver android:name=".SleepSwitchReceiver"
+            android:exported="false" />
         <receiver android:name=".mechanics.TickAlarmReceiver"
             android:exported="false" />
         <receiver android:name=".android.BootReceiver"

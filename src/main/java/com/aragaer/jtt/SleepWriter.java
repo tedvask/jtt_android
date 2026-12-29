@@ -26,7 +26,7 @@ import android.util.Log;
 
 import com.aragaer.jtt.core.SleepLogic;
 
-/* Puts a night into Health Connect, the system's store of health data
+/* Puts a stretch of sleep into Health Connect, the system's store of health data
  * (Android 14 and newer); Google Fit reads sleep from there. */
 @TargetApi(34)
 class SleepWriter {
@@ -41,8 +41,8 @@ class SleepWriter {
         return context.checkSelfPermission(PERMISSION) == PackageManager.PERMISSION_GRANTED;
     }
 
-    /* The id is made from the alarm's moment, so writing the same night
-     * twice replaces the record instead of doubling it. */
+    /* The id is made from the moment the sleep ended, so writing the
+     * same sleep twice replaces the record instead of doubling it. */
     static void write(final Context context, final SleepLogic.Night night, final Done done) {
         insert(context, record(night, "jtt-sleep-" + night.end), new Done() {
                 @Override public void done(String error) {
@@ -134,7 +134,7 @@ class SleepWriter {
         final List<SleepLogic.Span> uses = new ArrayList<>();
         uses.add(new SleepLogic.Span(now - 400000, now - 300000));
         uses.add(new SleepLogic.Span(now - 200000, now - 190000));
-        final SleepLogic.Night night = SleepLogic.night(SleepLogic.BY_BUTTON, now - 300000, uses, now - 120000, 0);
+        final SleepLogic.Night night = SleepLogic.session(now - 600000, now - 120000, true, uses);
         final String id = "jtt-sleep-selftest";
         insert(context, record(night, id), new Done() {
                 @Override public void done(String error) {

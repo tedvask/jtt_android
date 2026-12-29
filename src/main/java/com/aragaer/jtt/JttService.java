@@ -28,6 +28,7 @@ public class JttService extends Service implements SharedPreferences.OnSharedPre
 
     @Override public void onCreate() {
         super.onCreate();
+        Settings.carryOver(PreferenceManager.getDefaultSharedPreferences(this));
         component = DaggerServiceComponent
                 .builder()
                 .astronomyModule(new AstronomyModule(this))
@@ -161,6 +162,8 @@ public class JttService extends Service implements SharedPreferences.OnSharedPre
                 break;
             case Settings.PREF_SLEEP:
                 toggle_sleep(pref.getBoolean(Settings.PREF_SLEEP, false));
+                if (!pref.getBoolean(Settings.PREF_SLEEP, false))
+                    SleepSwitch.discard(this); // recording was switched off in the settings
                 break;
             case Settings.PREF_CHIME:
                 toggle_chime(pref.getBoolean(Settings.PREF_CHIME, false));

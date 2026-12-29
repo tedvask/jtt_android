@@ -61,8 +61,9 @@
     <string name="quiet_to">Тихо до</string>
 
     <string name="alarm_category">Будильник</string>
-    <string name="alarm">Заводить будильник в Clock</string>
-    <string name="alarm_ex">Будильник приложения Clock сам ставится на ближайший момент из списка ниже</string>
+    <string name="alarm">Будильник в Google Часах</string>
+    <string name="alarm_ex">Держит в приложении «Часы» от Google один будильник на ближайшее время из списка ниже</string>
+    <string name="alarm_clock_missing">Нужно приложение «Часы» от Google. На этом телефоне его нет.</string>
     <string name="alarm_hour">Час</string>
     <string name="alarm_point">Момент часа</string>
     <string-array name="alarm_point_names">
@@ -71,13 +72,13 @@
     </string-array>
     <string name="alarm_boundary_short">граница</string>
     <string name="alarm_sound">Звук</string>
-    <string name="alarm_sound_default">Обычная мелодия Clock</string>
-    <string name="alarm_sound_add">Добавить звук из Spotify</string>
-    <string name="alarm_sound_add_ex">Вставьте ссылку здесь или в Spotify выберите «Поделиться» и это приложение</string>
+    <string name="alarm_sound_default">Обычный звук Google Часов</string>
+    <string name="alarm_sound_add">Добавить музыку из Spotify</string>
+    <string name="alarm_sound_add_ex">Вставьте ссылку или в Spotify нажмите «Поделиться» и выберите это приложение</string>
     <string name="alarm_sound_remove">Убрать звук из списка</string>
     <string name="alarm_sound_link">Ссылка Spotify на плейлист, альбом или трек</string>
     <string name="alarm_sound_name">Название в списке</string>
-    <string name="alarm_sound_bad">Не нашлось ссылки Spotify на плейлист, альбом или трек</string>
+    <string name="alarm_sound_bad">Это не ссылка Spotify на плейлист, альбом или трек</string>
     <string name="alarm_sound_added">Добавлено в звуки будильника: %s</string>
     <string name="alarm_sound_share">Звук будильника (JTT)</string>
     <string name="alarm_ramp">Плавное нарастание громкости</string>
@@ -87,14 +88,13 @@
         <item>За 60 секунд</item>
         <item>За 2 минуты</item>
     </string-array>
-    <string name="alarm_next_set">Следующий: %s. Заведён в Clock.</string>
-    <string name="alarm_next_waiting">Следующий: %s. В Clock появится меньше чем за 20 часов.</string>
-    <string name="alarm_next_failed">Следующий: %s. Clock его не принял: дайте разрешение ниже или один раз откройте это приложение.</string>
-    <string name="alarm_overlay">Разрешение обращаться к Clock из фона</string>
-    <string name="alarm_overlay_granted">Выдано</string>
-    <string name="alarm_overlay_needed">Нужно: нажмите и разрешите показ поверх других приложений</string>
-    <string name="alarm_failed_title">Будильник не заведён в Clock</string>
-    <string name="alarm_failed_text">Clock не принял завтрашний будильник из фона. Нажмите, чтобы открыть часы: он заведётся сразу.</string>
+    <string name="alarm_next_set">Следующий: %s. Уже стоит в Google Часах.</string>
+    <string name="alarm_next_waiting">Следующий: %s. Появится в Google Часах за 20 часов до звонка.</string>
+    <string name="alarm_next_failed">Следующий: %s. Google Часы не приняли его, пока приложение было закрыто. Разрешите «Поверх других приложений» ниже или один раз откройте приложение.</string>
+    <string name="alarm_overlay">Поверх других приложений</string>
+    <string name="alarm_overlay_needed">Не разрешено: нажмите, чтобы разрешить. Без этого Android не даёт закрытому приложению поставить будильник. Поверх экрана приложение ничего не рисует.</string>
+    <string name="alarm_failed_title">Будильник не поставлен</string>
+    <string name="alarm_failed_text">Google Часы не приняли будильник, пока приложение было закрыто. Нажмите, чтобы открыть его: будильник поставится сразу.</string>
     <string name="alarm_event">Время будильника</string>
     <string-array name="alarm_event_names">
         <item>Час японских часов</item>
@@ -104,41 +104,89 @@
         <item>Гражданские сумерки (6°)</item>
         <item>Восход солнца</item>
     </string-array>
-    <string name="alarm_next_none">Такого момента в ближайшие дни нет: солнце не опускается так низко. Будильник не ставится.</string>
+    <string name="alarm_next_none">Будильника нет: в ближайшие дни солнце не опускается так глубоко под горизонт.</string>
     <string name="alarm_list">Когда будить</string>
     <string name="alarm_add">Добавить будильник</string>
     <string name="alarm_edit">Будильник</string>
     <string name="alarm_delete">Удалить</string>
     <string name="alarm_days">Дни недели</string>
     <string name="alarm_every_day">каждый день</string>
-    <string name="alarm_days_needed">Отметьте хотя бы один день</string>
+    <string name="alarm_days_needed">Выберите хотя бы один день</string>
     <string name="alarm_row_next">ближайший: %s</string>
-    <string name="alarm_row_none">в ближайшие дни такого момента нет</string>
-    <string name="alarm_list_empty">Будильников нет: добавьте хотя бы один ниже</string>
+    <string name="alarm_row_none">в ближайшие дни не наступит</string>
+    <string name="alarm_list_empty">Список пуст: добавьте будильник ниже</string>
     <string name="alarm_sound_category">Звук будильника</string>
     <string name="sleep_category">Сон</string>
     <string name="sleep">Записывать сон</string>
-    <string name="sleep_ex">От отхода ко сну до звонка будильника, в Health Connect; оттуда запись берёт Google Fit</string>
-    <string name="sleep_start">Начало сна</string>
-    <string-array name="sleep_start_names">
-        <item>Только по кнопке «Ложусь»</item>
-        <item>По блокировке экрана</item>
-    </string-array>
+    <string name="sleep_ex">Сохраняет сон в Health Connect; оттуда его берут Google Fit и другие приложения</string>
     <string name="sleep_bed">Ложусь</string>
-    <string name="sleep_bed_ex">Нажмите перед сном. То же действие есть по долгому нажатию на значок часов.</string>
-    <string name="sleep_bed_at">Отмечено в %s. Нажмите ещё раз, чтобы отметить заново.</string>
-    <string name="sleep_bed_marked">Отмечено: ложусь в %s</string>
-    <string name="sleep_off">Запись сна выключена в настройках часов</string>
+    <string name="sleep_up">Встаю</string>
+    <string name="sleep_bed_ex">Нажмите, когда ложитесь, и ещё раз, когда встаёте. Если прозвонит будильник, сон закончится сам. То же делает плитка «Сон».</string>
+    <string name="sleep_tile">Сон</string>
+    <string name="sleep_shortcut">Сон: лечь или встать</string>
+    <string name="sleep_since">с %s</string>
+    <string name="sleep_on_title">Сон записывается с %s</string>
+    <string name="sleep_discard">Не записывать</string>
+    <string name="sleep_saved">Сон записан: %1$s – %2$s</string>
+    <string name="sleep_short">Короче 5 минут: не записано</string>
+    <string name="sleep_discarded">Сон не записан</string>
+    <string name="sleep_no_access">Нет доступа к Health Connect: сон не записан</string>
+    <string name="sleep_refused">Health Connect не принял запись: сон не записан</string>
+    <string name="sleep_off">Запись сна выключена. Включите её в настройках приложения.</string>
+    <string name="sleep_tile_add">Плитка в шторке</string>
+    <string name="sleep_tile_add_ex">Нажмите, чтобы добавить плитку «Сон» рядом с Wi‑Fi и авиарежимом</string>
+    <string name="sleep_tile_add_manual">Откройте шторку, нажмите на карандаш и перетащите плитку «Сон» вверх</string>
+    <string name="sleep_tile_added">Плитка «Сон» уже добавлена</string>
+    <string name="sleep_auto">Определять ночной сон автоматически</string>
+    <string name="sleep_auto_ex">Для ночей, когда вы не нажимали «Ложусь»: сон считается с момента, когда вы отложили телефон на ночь, до утреннего будильника</string>
     <string name="sleep_access">Доступ к Health Connect</string>
-    <string name="sleep_access_granted">Выдан</string>
-    <string name="sleep_access_needed">Нужен: нажмите и разрешите запись сна</string>
+    <string name="sleep_access_needed">Не разрешён: нажмите, чтобы разрешить запись сна. Приложение только записывает туда сон. Других данных оно не читает и никуда ничего не отправляет.</string>
     <string name="sleep_access_old">Нужен Android 14 или новее</string>
-    <string name="sleep_last">Последняя ночь</string>
+    <string name="sleep_last">Последняя запись</string>
     <string name="sleep_last_nothing">Записей пока нет</string>
-    <string name="sleep_last_ok">%1$s – %2$s, пробуждений: %3$d. Записано.</string>
-    <string name="sleep_last_none">Будильник %s: начало сна определить не удалось, запись не сделана</string>
-    <string name="sleep_last_access">Будильник %s: нет доступа к Health Connect, запись не сделана</string>
-    <string name="sleep_last_error">Будильник %1$s: Health Connect не принял запись (%2$s)</string>
+    <string name="sleep_last_ok">%1$s – %2$s, пробуждений: %3$d</string>
+    <string name="sleep_last_hint">Нажмите, чтобы открыть Health Connect: неверную запись можно удалить там.</string>
+    <string name="sleep_last_none">%s: не удалось понять, когда вы заснули, ничего не записано</string>
+    <string name="sleep_last_access">%s: нет доступа к Health Connect, ничего не записано</string>
+    <string name="sleep_last_error">%1$s: Health Connect не принял запись (%2$s)</string>
+    <string name="sleep_advanced">Расширенные настройки</string>
+    <string name="sleep_advanced_ex">Как автоматика отличает сон от вечера без телефона</string>
+    <string name="sleep_rule">Сон — самый длинный отрезок ночи, когда телефон не трогали. Короткий взгляд на телефон после долгой тишины считается пробуждением, а более долгий значит, что вы ещё не спали. Меняйте числа, если ваши ночи записываются неверно.</string>
+    <string name="sleep_long_use">Короткий взгляд на телефон</string>
+    <string name="sleep_long_use_ex">Короче %s — пробуждение. Дольше — вы ещё не спали.</string>
+    <string name="sleep_gap">Тишина перед взглядом</string>
+    <string name="sleep_gap_ex">Взгляд считается пробуждением, только если до него телефон не трогали хотя бы %s</string>
+    <string name="sleep_min">Самый короткий сон</string>
+    <string name="sleep_min_ex">Автоматика не записывает сон короче %s</string>
+    <string name="sleep_up_early">Будильник выключен заранее</string>
+    <string name="sleep_up_early_ex">Меньше чем за %s до звонка — вы встали, и сон кончается, когда вы взяли телефон. Раньше — сон считается до времени звонка.</string>
+    <string name="sleep_privacy_title">Данные о здоровье в приложении</string>
+    <string name="sleep_privacy">Приложение записывает в Health Connect ваш сон: когда отрезок начался и закончился и когда вы не спали внутри него. Это оно узнаёт из ваших нажатий «Ложусь» и из того, когда телефон был разблокирован.\n\nДругих данных из Health Connect оно не читает. С телефона ничего не уходит: доступа к интернету у приложения нет.</string>
+    <string-array name="sleep_long_use_names">
+        <item>1 мин</item>
+        <item>2 мин</item>
+        <item>3 мин</item>
+        <item>5 мин</item>
+        <item>10 мин</item>
+    </string-array>
+    <string-array name="sleep_gap_names">
+        <item>2 ч</item>
+        <item>3 ч</item>
+        <item>4 ч</item>
+        <item>5 ч</item>
+    </string-array>
+    <string-array name="sleep_min_names">
+        <item>30 мин</item>
+        <item>1 ч</item>
+        <item>1 ч 30 мин</item>
+        <item>2 ч</item>
+    </string-array>
+    <string-array name="sleep_up_early_names">
+        <item>1 ч</item>
+        <item>2 ч</item>
+        <item>3 ч</item>
+        <item>4 ч</item>
+    </string-array>
 
     <string-array name="hour_name_option_names">
         <item>По умолчанию</item>

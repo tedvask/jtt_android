@@ -110,6 +110,15 @@
     <string name="alarm_days">Days of the week</string>
     <string name="alarm_every_day">every day</string>
     <string name="alarm_days_needed">Choose at least one day</string>
+    <string name="alarm_shift">Earlier or later</string>
+    <string-array name="alarm_shift_names">
+        <item>At the moment itself</item>
+        <item>Earlier by</item>
+        <item>Later by</item>
+    </string-array>
+    <string name="alarm_shift_minutes">min</string>
+    <string name="alarm_label_before">%1$d min before: %2$s</string>
+    <string name="alarm_label_after">%1$d min after: %2$s</string>
     <string name="alarm_row_next">next: %s</string>
     <string name="alarm_row_none">not in the coming days</string>
     <string name="alarm_list_empty">The list is empty: add an alarm below</string>

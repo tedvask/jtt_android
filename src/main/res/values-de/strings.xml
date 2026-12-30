@@ -149,6 +149,15 @@
     <string name="alarm_days">Wochentage</string>
     <string name="alarm_every_day">jeden Tag</string>
     <string name="alarm_days_needed">Mindestens einen Tag wählen</string>
+    <string name="alarm_shift">Früher oder später</string>
+    <string-array name="alarm_shift_names">
+        <item>Genau zum Zeitpunkt</item>
+        <item>Früher um</item>
+        <item>Später um</item>
+    </string-array>
+    <string name="alarm_shift_minutes">Min.</string>
+    <string name="alarm_label_before">%1$d Min. vor: %2$s</string>
+    <string name="alarm_label_after">%1$d Min. nach: %2$s</string>
     <string name="alarm_row_next">nächster: %s</string>
     <string name="alarm_row_none">nicht in den nächsten Tagen</string>
     <string name="alarm_list_empty">Die Liste ist leer: unten einen Wecker hinzufügen</string>

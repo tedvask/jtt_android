@@ -112,6 +112,15 @@
     <string name="alarm_days">Дни недели</string>
     <string name="alarm_every_day">каждый день</string>
     <string name="alarm_days_needed">Выберите хотя бы один день</string>
+    <string name="alarm_shift">Раньше или позже</string>
+    <string-array name="alarm_shift_names">
+        <item>В сам момент</item>
+        <item>Раньше на</item>
+        <item>Позже на</item>
+    </string-array>
+    <string name="alarm_shift_minutes">мин</string>
+    <string name="alarm_label_before">%1$d мин до: %2$s</string>
+    <string name="alarm_label_after">%1$d мин после: %2$s</string>
     <string name="alarm_row_next">ближайший: %s</string>
     <string name="alarm_row_none">в ближайшие дни не наступит</string>
     <string name="alarm_list_empty">Список пуст: добавьте будильник ниже</string>

@@ -49,37 +49,47 @@ public class AlarmLogic {
 
     /* One alarm of the user's list: the days of the week it rings on
      * and its moment - an hour of the clock (start or bell) or a named
-     * morning moment of the sun. */
+     * morning moment of the sun - and how many minutes before or after
+     * that moment it rings. */
     public static class Spec {
         public static final int EVERY_DAY = 127;
         public static final String HOUR = "hour";
+        public static final int MAX_OFFSET = 12 * 60;
         public final int days; // bit 0 Monday ... bit 6 Sunday
         public final String event;
         public final int hour, point;
+        public final int offset; // minutes: below zero before the moment, above zero after it
 
         public Spec(int days, String event, int hour, int point) {
+            this(days, event, hour, point, 0);
+        }
+
+        public Spec(int days, String event, int hour, int point, int offset) {
             this.days = days & EVERY_DAY;
             this.event = event;
             this.hour = hour;
             this.point = point;
+            this.offset = Math.max(-MAX_OFFSET, Math.min(MAX_OFFSET, offset));
         }
     }
 
-    /* The list as one settings string: "days,event,hour,point;..." */
+    /* The list as one settings string: "days,event,hour,point[,offset];..." */
     public static List<Spec> parseSpecs(String text) {
         final List<Spec> out = new ArrayList<>();
         if (text == null)
             return out;
         for (String item : text.split(";")) {
             final String[] f = item.trim().split(",");
-            if (f.length != 4 || !f[1].matches("[a-z]+"))
+            if (f.length < 4 || f.length > 5 || !f[1].matches("[a-z]+"))
                 continue;
             try {
                 final int days = Integer.parseInt(f[0]), hour = Integer.parseInt(f[2]),
-                      point = Integer.parseInt(f[3]);
+                      point = Integer.parseInt(f[3]),
+                      offset = f.length == 5 ? Integer.parseInt(f[4]) : 0;
                 if (days > 0 && days <= Spec.EVERY_DAY && hour >= 0 && hour < Hour.Glyphs.length
-                        && (point == AT_START || point == AT_CENTRE))
-                    out.add(new Spec(days, f[1], hour, point));
+                        && (point == AT_START || point == AT_CENTRE)
+                        && Math.abs(offset) <= Spec.MAX_OFFSET)
+                    out.add(new Spec(days, f[1], hour, point, offset));
             } catch (NumberFormatException e) {
                 // a damaged entry: skip it
             }
@@ -94,6 +104,8 @@ public class AlarmLogic {
                 out.append(';');
             out.append(s.days).append(',').append(s.event).append(',')
                 .append(s.hour).append(',').append(s.point);
+            if (s.offset != 0)
+                out.append(',').append(s.offset);
         }
         return out.toString();
     }
@@ -105,15 +117,18 @@ public class AlarmLogic {
     }
 
     /* The next time the alarm is due on one of its days, to the minute;
-     * 0 if never in the coming days.  The day is the one it rings on. */
+     * 0 if never in the coming days.  The alarm rings its offset before
+     * or after the moment, and the day is the one it rings on. */
     public static long nextOnDays(Moments moments, Spec spec, long now, TimeZone zone) {
-        long at = now;
+        final long shift = spec.offset * MINUTE_MS;
+        long at = now - shift; // the moment whose alarm is still ahead
         for (int i = 0; i < 10; i++) {
             at = moments.next(spec, at);
             if (at <= 0)
                 return 0;
-            if (onDay(spec.days, roundToMinute(at), zone))
-                return roundToMinute(at);
+            final long ring = roundToMinute(at + shift);
+            if (onDay(spec.days, ring, zone))
+                return ring;
         }
         return 0;
     }

@@ -24,6 +24,8 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
+import android.text.InputFilter;
+import android.text.InputType;
 import android.text.format.DateUtils;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -38,6 +40,7 @@ import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Spinner;
@@ -308,7 +311,8 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
         return view;
     }
 
-    /* One alarm: its days and its moment.  index -1: a new one. */
+    /* One alarm: its days, its moment, and how long before or after the
+     * moment it rings.  index -1: a new one. */
     private void editAlarm(final int index) {
         final Activity a = getActivity();
         final SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(a);
@@ -387,6 +391,38 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
                 @Override public void onNothingSelected(AdapterView<?> parent) { }
             });
 
+        box.addView(caption(R.string.alarm_shift));
+        final LinearLayout shiftRow = new LinearLayout(a);
+        shiftRow.setGravity(Gravity.CENTER_VERTICAL);
+        final Spinner shift = spinner(getResources().getStringArray(R.array.alarm_shift_names),
+                old.offset == 0 ? 0 : old.offset < 0 ? 1 : 2);
+        final EditText minutes = new EditText(a);
+        minutes.setInputType(InputType.TYPE_CLASS_NUMBER);
+        minutes.setFilters(new InputFilter[] {new InputFilter.LengthFilter(3)});
+        minutes.setEms(3);
+        minutes.setGravity(Gravity.CENTER);
+        minutes.setSelectAllOnFocus(true);
+        minutes.setText(String.valueOf(old.offset == 0 ? 15 : Math.abs(old.offset)));
+        final TextView unit = new TextView(a);
+        unit.setText(R.string.alarm_shift_minutes);
+        shiftRow.addView(shift, new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        shiftRow.addView(minutes, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        shiftRow.addView(unit);
+        box.addView(shiftRow);
+        // the number of minutes shows only when the alarm is moved
+        shift.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override public void onItemSelected(AdapterView<?> parent, View v, int position, long id) {
+                    final int show = position == 0 ? View.INVISIBLE : View.VISIBLE;
+                    minutes.setVisibility(show);
+                    unit.setVisibility(show);
+                }
+                @Override public void onNothingSelected(AdapterView<?> parent) { }
+            });
+        // the dialog opens without the keyboard: the box, not the number, takes the focus
+        box.setFocusableInTouchMode(true);
+
         final ScrollView scroll = new ScrollView(a);
         scroll.addView(box);
         final AlertDialog.Builder dialog = new AlertDialog.Builder(a)
@@ -403,12 +439,21 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
                             Toast.makeText(a, R.string.alarm_days_needed, Toast.LENGTH_LONG).show();
                             return;
                         }
+                        int offset = 0;
+                        if (shift.getSelectedItemPosition() != 0)
+                            try {
+                                final int m = Math.min(AlarmLogic.Spec.MAX_OFFSET,
+                                        Integer.parseInt(minutes.getText().toString().trim()));
+                                offset = shift.getSelectedItemPosition() == 1 ? -m : m;
+                            } catch (NumberFormatException e) {
+                                // no number: the alarm stays at its moment
+                            }
                         final List<AlarmLogic.Spec> list = ClockAlarm.specs(pref);
                         final AlarmLogic.Spec spec = new AlarmLogic.Spec(mask,
                                 eventValues[event.getSelectedItemPosition()],
                                 Integer.parseInt(hourValues[hour.getSelectedItemPosition()]),
                                 point.getSelectedItemPosition() == 0
-                                    ? AlarmLogic.AT_START : AlarmLogic.AT_CENTRE);
+                                    ? AlarmLogic.AT_START : AlarmLogic.AT_CENTRE, offset);
                         if (isNew)
                             list.add(spec);
                         else if (index < list.size())

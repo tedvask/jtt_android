@@ -287,8 +287,18 @@ public class ClockAlarm extends BroadcastReceiver {
         return best;
     }
 
+    /* The alarm's name, in Clock and in the settings: its moment, and
+     * how long before or after it. */
     static String label(Context context, AlarmLogic.Spec spec) {
         StringResources.setLocaleToContext(context);
+        final String moment = moment(context, spec);
+        if (spec.offset == 0)
+            return moment;
+        return context.getString(spec.offset < 0 ? R.string.alarm_label_before
+                : R.string.alarm_label_after, Math.abs(spec.offset), moment);
+    }
+
+    private static String moment(Context context, AlarmLogic.Spec spec) {
         if (MorningSun.depression(spec.event) >= 0) {
             final String[] values = context.getResources().getStringArray(R.array.alarm_event_values);
             final String[] names = context.getResources().getStringArray(R.array.alarm_event_names);

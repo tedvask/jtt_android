@@ -188,6 +188,15 @@
     <string name="alarm_days">Дні тыдня</string>
     <string name="alarm_every_day">кожны дзень</string>
     <string name="alarm_days_needed">Выберыце хаця б адзін дзень</string>
+    <string name="alarm_shift">Раней або пазней</string>
+    <string-array name="alarm_shift_names">
+        <item>У сам момант</item>
+        <item>Раней на</item>
+        <item>Пазней на</item>
+    </string-array>
+    <string name="alarm_shift_minutes">хв</string>
+    <string name="alarm_label_before">%1$d хв да: %2$s</string>
+    <string name="alarm_label_after">%1$d хв пасля: %2$s</string>
     <string name="alarm_row_next">найбліжэйшы: %s</string>
     <string name="alarm_row_none">у найбліжэйшыя дні не надыдзе</string>
     <string name="alarm_list_empty">Спіс пусты: дадайце будзільнік ніжэй</string>

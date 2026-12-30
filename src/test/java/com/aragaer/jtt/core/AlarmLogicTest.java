@@ -154,6 +154,57 @@ public class AlarmLogicTest {
         assertEquals(1798350360000L + 3 * DAY_MS, next(4 | 32)); // Wednesday before Saturday
     }
 
+    private static final long MOMENT = 1798350360000L, MIN = 60 * 1000L; // Sunday 07:46, as in DAILY
+
+    private static AlarmLogic.Spec shifted(int days, int offset) {
+        return new AlarmLogic.Spec(days, "hour", 6, 1, offset);
+    }
+
+    /* a quarter of an hour before the moment, or after it */
+    @Test public void beforeAndAfterTheMoment() {
+        assertEquals(MOMENT - 15 * MIN, AlarmLogic.nextOnDays(DAILY, shifted(127, -15), SAT_2030, VILNIUS));
+        assertEquals(MOMENT + 15 * MIN, AlarmLogic.nextOnDays(DAILY, shifted(127, 15), SAT_2030, VILNIUS));
+        assertEquals(MOMENT + DAY_MS - 15 * MIN,
+                AlarmLogic.nextOnDays(DAILY, shifted(1, -15), SAT_2030, VILNIUS)); // Monday
+    }
+
+    /* the moment is still ahead, but its early alarm has already rung: tomorrow's */
+    @Test public void earlyAlarmAlreadyRang() {
+        assertEquals(MOMENT - 15 * MIN,
+                AlarmLogic.nextOnDays(DAILY, shifted(127, -15), MOMENT - 20 * MIN, VILNIUS));
+        assertEquals(MOMENT + DAY_MS - 15 * MIN,
+                AlarmLogic.nextOnDays(DAILY, shifted(127, -15), MOMENT - 15 * MIN, VILNIUS));
+        assertEquals(MOMENT + DAY_MS - 15 * MIN,
+                AlarmLogic.nextOnDays(DAILY, shifted(127, -15), MOMENT - 10 * MIN, VILNIUS));
+    }
+
+    /* the moment has passed, but its late alarm is still to ring */
+    @Test public void lateAlarmStillAhead() {
+        assertEquals(MOMENT + 15 * MIN,
+                AlarmLogic.nextOnDays(DAILY, shifted(127, 15), MOMENT + 5 * MIN, VILNIUS));
+        assertEquals(MOMENT + DAY_MS + 15 * MIN,
+                AlarmLogic.nextOnDays(DAILY, shifted(127, 15), MOMENT + 15 * MIN, VILNIUS));
+    }
+
+    /* a moment five minutes past midnight, the alarm a quarter of an
+     * hour before it: the day of the week is the day it rings */
+    @Test public void dayIsTheOneItRingsOn() {
+        final long sundayPastMidnight = SAT_2030 + 209 * MIN; // Sunday 00:05
+        final AlarmLogic.Moments pastMidnight = new AlarmLogic.Moments() {
+                @Override public long next(AlarmLogic.Spec spec, long after) {
+                    long at = sundayPastMidnight;
+                    while (at <= after)
+                        at += DAY_MS;
+                    return at;
+                }
+            };
+        final long saturdayEvening = sundayPastMidnight - 15 * MIN;  // Saturday 23:50
+        assertEquals(saturdayEvening,
+                AlarmLogic.nextOnDays(pastMidnight, shifted(32, -15), SAT_2030, VILNIUS)); // Saturday
+        assertEquals(saturdayEvening + DAY_MS,
+                AlarmLogic.nextOnDays(pastMidnight, shifted(64, -15), SAT_2030, VILNIUS)); // Sunday
+    }
+
     @Test public void noSuchMoment() {
         final AlarmLogic.Moments never = new AlarmLogic.Moments() {
                 @Override public long next(AlarmLogic.Spec spec, long after) {
@@ -171,6 +222,13 @@ public class AlarmLogicTest {
         assertEquals(7, specs.get(1).hour);
         assertEquals(0, specs.get(1).point);
         assertEquals("31,civil,6,1;96,hour,7,0", AlarmLogic.formatSpecs(specs));
+        assertEquals(0, specs.get(0).offset);
+        final java.util.List<AlarmLogic.Spec> moved = AlarmLogic.parseSpecs(
+                "31,hour,8,1,-15;96,sunrise,6,1,20;1,hour,6,1,9999;1,hour,6,1,soon;1,hour,6,1,5,5");
+        assertEquals(2, moved.size());
+        assertEquals(-15, moved.get(0).offset);
+        assertEquals(20, moved.get(1).offset);
+        assertEquals("31,hour,8,1,-15;96,sunrise,6,1,20", AlarmLogic.formatSpecs(moved));
         assertEquals(0, AlarmLogic.parseSpecs("").size());
         assertEquals(0, AlarmLogic.parseSpecs(null).size());
     }

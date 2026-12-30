@@ -186,6 +186,15 @@
     <string name="alarm_days">星期</string>
     <string name="alarm_every_day">每天</string>
     <string name="alarm_days_needed">请至少选择一天</string>
+    <string name="alarm_shift">提前或延后</string>
+    <string-array name="alarm_shift_names">
+        <item>准时</item>
+        <item>提前</item>
+        <item>延后</item>
+    </string-array>
+    <string name="alarm_shift_minutes">分钟</string>
+    <string name="alarm_label_before">%2$s前 %1$d 分钟</string>
+    <string name="alarm_label_after">%2$s后 %1$d 分钟</string>
     <string name="alarm_row_next">最近一次：%s</string>
     <string name="alarm_row_none">未来几天不会出现</string>
     <string name="alarm_list_empty">列表是空的：请在下方添加闹钟</string>

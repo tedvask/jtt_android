@@ -185,6 +185,15 @@
     <string name="alarm_days">曜日</string>
     <string name="alarm_every_day">毎日</string>
     <string name="alarm_days_needed">少なくとも1日を選んでください</string>
+    <string name="alarm_shift">早める・遅らせる</string>
+    <string-array name="alarm_shift_names">
+        <item>ちょうどその時</item>
+        <item>早める</item>
+        <item>遅らせる</item>
+    </string-array>
+    <string name="alarm_shift_minutes">分</string>
+    <string name="alarm_label_before">%2$s の %1$d 分前</string>
+    <string name="alarm_label_after">%2$s の %1$d 分後</string>
     <string name="alarm_row_next">次回: %s</string>
     <string name="alarm_row_none">この先数日は来ません</string>
     <string name="alarm_list_empty">リストが空です。下でアラームを追加してください</string>
